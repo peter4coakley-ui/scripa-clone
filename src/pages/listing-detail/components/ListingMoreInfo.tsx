@@ -56,12 +56,18 @@ export default function ListingMoreInfo({ listing }: { listing: Listing }) {
               <br />
               <span className="text-primary-500">on request.</span>
             </h2>
-            <p data-reveal className="mt-6 max-w-xl text-base md:text-lg text-background-200 leading-relaxed">
-              Not every detail belongs on a public page. Tell us what you need for {name} and
-              we will send the property file over.
+            <p
+              data-reveal
+              className="mt-6 max-w-xl text-base md:text-lg text-background-200 leading-relaxed"
+            >
+              Not every detail belongs on a public page. Tell us what you need
+              for {name} and we will send the property file over.
             </p>
 
-            <div data-reveal className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              data-reveal
+              className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-3"
+            >
               {PACK_ITEMS.map((item) => (
                 <div
                   key={item.title}
@@ -73,7 +79,9 @@ export default function ListingMoreInfo({ listing }: { listing: Listing }) {
                   <h3 className="mt-4 font-heading font-bold text-base tracking-[-0.01em]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm text-background-300 leading-relaxed">{item.text}</p>
+                  <p className="mt-1.5 text-sm text-background-300 leading-relaxed">
+                    {item.text}
+                  </p>
                 </div>
               ))}
             </div>
@@ -112,7 +120,10 @@ export default function ListingMoreInfo({ listing }: { listing: Listing }) {
                   {listing.category} · {listing.area}
                 </p>
               </div>
-              <ListingInfoRequest propertyName={name} propertyArea={listing.area} />
+              <ListingInfoRequest
+                propertyName={name}
+                propertyArea={listing.area}
+              />
             </div>
           </div>
         </div>

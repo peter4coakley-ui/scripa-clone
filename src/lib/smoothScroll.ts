@@ -13,7 +13,8 @@ let lenis: Lenis | null = null;
 export function initSmoothScroll(): Lenis | null {
   if (typeof window === "undefined") return null;
   if (lenis) return lenis;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return null;
   if (window.matchMedia("(pointer: coarse)").matches) return null;
 
   lenis = new Lenis({

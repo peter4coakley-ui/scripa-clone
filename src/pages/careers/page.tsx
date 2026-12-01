@@ -5,17 +5,34 @@ import CareersForm from "@/components/feature/CareersForm";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 const PERKS = [
-  { icon: "ri-user-star-line", title: "Mentorship", body: "Work alongside a team with decades of deal experience." },
-  { icon: "ri-megaphone-line", title: "Marketing support", body: "Listing presentation, photography, and promotion handled." },
-  { icon: "ri-scales-3-line", title: "Flexible splits", body: "Terms that make sense for where you are in your career." },
-  { icon: "ri-map-pin-2-line", title: "Local leads", body: "Real enquiries from the markets we already work." },
+  {
+    icon: "ri-user-star-line",
+    title: "Mentorship",
+    body: "Work alongside a team with decades of deal experience.",
+  },
+  {
+    icon: "ri-megaphone-line",
+    title: "Marketing support",
+    body: "Listing presentation, photography, and promotion handled.",
+  },
+  {
+    icon: "ri-scales-3-line",
+    title: "Flexible splits",
+    body: "Terms that make sense for where you are in your career.",
+  },
+  {
+    icon: "ri-map-pin-2-line",
+    title: "Local leads",
+    body: "Real enquiries from the markets we already work.",
+  },
 ];
 
 export default function CareersPage() {
   const ref = useScrollReveal<HTMLDivElement>();
 
   useEffect(() => {
-    document.title = "Careers | Real Estate Brokerage Redefined, The Scripa Group";
+    document.title =
+      "Careers | Real Estate Brokerage Redefined, The Scripa Group";
   }, []);
 
   return (
@@ -46,15 +63,22 @@ export default function CareersPage() {
                 <span className="w-12 h-12 rounded-2xl bg-primary-500 text-background-50 flex items-center justify-center">
                   <i className={`${p.icon} text-xl`} />
                 </span>
-                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">{p.title}</h3>
-                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">{p.body}</p>
+                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">
+                  {p.body}
+                </p>
               </div>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">
-              <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
+              <div
+                data-reveal
+                className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
+              >
                 <span className="w-2 h-2 rounded-full bg-primary-500" />
                 Get in touch
               </div>
@@ -64,8 +88,12 @@ export default function CareersPage() {
               >
                 Work with us.
               </h2>
-              <p data-reveal className="mt-5 text-foreground-700 leading-relaxed max-w-md">
-                Tell us where you are in your career and what you are looking for next.
+              <p
+                data-reveal
+                className="mt-5 text-foreground-700 leading-relaxed max-w-md"
+              >
+                Tell us where you are in your career and what you are looking
+                for next.
               </p>
             </div>
             <div data-reveal className="lg:col-span-7">
@@ -75,7 +103,11 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <CTABand variant="dark" eyebrow="Questions" title="Prefer to just call?" />
+      <CTABand
+        variant="dark"
+        eyebrow="Questions"
+        title="Prefer to just call?"
+      />
     </div>
   );
 }

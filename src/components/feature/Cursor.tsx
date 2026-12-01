@@ -35,17 +35,30 @@ export default function Cursor() {
 
     const showLabel = (text: string) => {
       label.textContent = text;
-      gsap.to(pill, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "power3.out" });
+      gsap.to(pill, {
+        autoAlpha: 1,
+        scale: 1,
+        duration: 0.3,
+        ease: "power3.out",
+      });
       gsap.to([dot, ring], { autoAlpha: 0, duration: 0.2 });
     };
     const hideLabel = () => {
-      gsap.to(pill, { autoAlpha: 0, scale: 0.6, duration: 0.25, ease: "power3.in" });
+      gsap.to(pill, {
+        autoAlpha: 0,
+        scale: 0.6,
+        duration: 0.25,
+        ease: "power3.in",
+      });
       gsap.to([dot, ring], { autoAlpha: 1, duration: 0.2 });
     };
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as Element | null;
-      const holder = target && target.closest ? (target.closest("[data-cursor-label]") as HTMLElement | null) : null;
+      const holder =
+        target && target.closest
+          ? (target.closest("[data-cursor-label]") as HTMLElement | null)
+          : null;
       const text = (holder?.dataset.cursorLabel || "").trim();
       if (text && text !== current) {
         current = text;

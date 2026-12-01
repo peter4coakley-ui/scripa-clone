@@ -33,15 +33,19 @@ export default function TeamPage() {
               The people behind the deals.
             </h2>
             <p className="mt-4 text-foreground-700 leading-relaxed">
-              Tap any team member to open their full profile with contact details, bio,
-              social links, and their current listings.
+              Tap any team member to open their full profile with contact
+              details, bio, social links, and their current listings.
             </p>
           </div>
           <TeamGrid showBio={false} />
         </div>
       </section>
 
-      <CTABand variant="dark" eyebrow="Join us" title="Want to build with this team?" />
+      <CTABand
+        variant="dark"
+        eyebrow="Join us"
+        title="Want to build with this team?"
+      />
     </div>
   );
 }

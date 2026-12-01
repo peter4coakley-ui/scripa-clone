@@ -45,7 +45,10 @@ export default function PropertySearchBar({
         onSubmit={submit}
         className="flex w-full items-center gap-2 rounded-full border border-background-300 bg-background-50 py-1.5 pl-4 pr-1.5 box-border transition-all focus-within:border-primary-400 focus-within:ring-4 focus-within:ring-primary-500/10"
       >
-        <i className="ri-search-line shrink-0 text-lg text-foreground-500" aria-hidden="true" />
+        <i
+          className="ri-search-line shrink-0 text-lg text-foreground-500"
+          aria-hidden="true"
+        />
         <label htmlFor="listing-property-search" className="sr-only">
           {LABEL}
         </label>
@@ -74,7 +77,10 @@ export default function PropertySearchBar({
           type="submit"
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary-500 px-5 py-2.5 text-sm font-semibold text-background-50 transition-colors hover:bg-primary-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/30 cursor-pointer"
         >
-          <i className="ri-search-line text-base md:hidden" aria-hidden="true" />
+          <i
+            className="ri-search-line text-base md:hidden"
+            aria-hidden="true"
+          />
           <span className="hidden md:inline">Search</span>
           <span className="sr-only md:hidden">Search properties</span>
         </button>
@@ -106,7 +112,9 @@ export default function PropertySearchBar({
             className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-500 text-background-50 transition-colors hover:bg-primary-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/40 cursor-pointer md:h-auto md:w-auto md:gap-2 md:px-7 md:py-4"
           >
             <i className="ri-search-line text-xl" aria-hidden="true" />
-            <span className="hidden text-[15px] font-semibold md:inline">Search</span>
+            <span className="hidden text-[15px] font-semibold md:inline">
+              Search
+            </span>
           </button>
         </div>
       </div>

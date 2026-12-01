@@ -94,7 +94,10 @@ export default function ListingsSearchPanel({
                 name="category"
                 value={search.category}
                 onChange={(event) =>
-                  onChange({ category: event.target.value as PropertySearchState["category"] })
+                  onChange({
+                    category: event.target
+                      .value as PropertySearchState["category"],
+                  })
                 }
                 className={selectClass}
               >
@@ -156,7 +159,10 @@ export default function ListingsSearchPanel({
                 className={selectClass}
               >
                 {PRICE_OPTIONS.map((option) => (
-                  <option key={`min-${option.value || "none"}`} value={option.value}>
+                  <option
+                    key={`min-${option.value || "none"}`}
+                    value={option.value}
+                  >
                     {option.label}
                   </option>
                 ))}
@@ -175,7 +181,10 @@ export default function ListingsSearchPanel({
                 className={selectClass}
               >
                 {MAX_PRICE_OPTIONS.map((option) => (
-                  <option key={`max-${option.value || "none"}`} value={option.value}>
+                  <option
+                    key={`max-${option.value || "none"}`}
+                    value={option.value}
+                  >
                     {option.label}
                   </option>
                 ))}
@@ -191,7 +200,9 @@ export default function ListingsSearchPanel({
                 name="sort"
                 value={search.sort}
                 onChange={(event) =>
-                  onChange({ sort: event.target.value as PropertySearchState["sort"] })
+                  onChange({
+                    sort: event.target.value as PropertySearchState["sort"],
+                  })
                 }
                 className={selectClass}
               >
@@ -204,8 +215,9 @@ export default function ListingsSearchPanel({
 
           <div className="mt-4 flex flex-col gap-3 border-t border-background-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-foreground-600">
-              Search runs across every active listing our brokerage publishes from the
-              MLS. Full MLS inventory is not available through this connection.
+              Search runs across every active listing our brokerage publishes
+              from the MLS. Full MLS inventory is not available through this
+              connection.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[11px] uppercase tracking-[0.18em] text-foreground-500 font-label">
@@ -221,7 +233,10 @@ export default function ListingsSearchPanel({
                   onClick={onClear}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground-950 px-4 py-2 text-xs font-semibold text-background-50 transition-colors hover:bg-foreground-800"
                 >
-                  <i className="ri-close-circle-line text-sm" aria-hidden="true" />
+                  <i
+                    className="ri-close-circle-line text-sm"
+                    aria-hidden="true"
+                  />
                   Clear all
                 </button>
               )}

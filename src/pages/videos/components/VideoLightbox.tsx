@@ -73,7 +73,8 @@ export default function VideoLightbox({
               <span className="w-1.5 h-1.5 rounded-full bg-primary-500" />
               {category}
               <span className="text-background-500">/</span>
-              {String(index + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}
+              {String(index + 1).padStart(2, "0")} of{" "}
+              {String(total).padStart(2, "0")}
             </div>
             <h2 className="mt-2 font-heading font-extrabold text-xl md:text-2xl tracking-[-0.02em] text-background-50 truncate">
               {title}
@@ -114,7 +115,13 @@ export default function VideoLightbox({
               onClick={toggleMute}
               className="inline-flex items-center gap-1.5 rounded-full glass-dark px-3 py-2 cursor-pointer hover:bg-background-50/15 transition-colors"
             >
-              <i className={muted ? "ri-volume-mute-line text-[12px]" : "ri-volume-up-line text-[12px]"} />
+              <i
+                className={
+                  muted
+                    ? "ri-volume-mute-line text-[12px]"
+                    : "ri-volume-up-line text-[12px]"
+                }
+              />
               {muted ? "Sound off" : "Sound on"}
             </button>
           </div>

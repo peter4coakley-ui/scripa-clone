@@ -64,7 +64,8 @@ export const EMPTY_FEED: IdxFeed = {
 };
 
 export function formatPrice(value?: number | null): string | null {
-  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return null;
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0)
+    return null;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -82,7 +83,9 @@ function asNumber(value: unknown): number | null {
 }
 
 function asText(value: unknown, fallback = ""): string {
-  return typeof value === "string" && value.trim() !== "" ? value.trim() : fallback;
+  return typeof value === "string" && value.trim() !== ""
+    ? value.trim()
+    : fallback;
 }
 
 /** Addresses that must never be published on the site. */
@@ -103,7 +106,8 @@ function isHiddenListing(listing: Listing): boolean {
 
 /** Convert one edge function record into the shape the site's cards already use. */
 function toListing(record: FeedRecord, index: number): Listing | null {
-  const id = record.id === undefined || record.id === null ? "" : String(record.id);
+  const id =
+    record.id === undefined || record.id === null ? "" : String(record.id);
   if (!id) return null;
 
   const area = asText(record.area, "Central New York, NY");
@@ -116,11 +120,15 @@ function toListing(record: FeedRecord, index: number): Listing | null {
 
   const specs =
     Array.isArray(record.specs) && record.specs.length > 0
-      ? record.specs.filter((spec) => typeof spec === "string" && spec.trim() !== "")
+      ? record.specs.filter(
+          (spec) => typeof spec === "string" && spec.trim() !== "",
+        )
       : [asText(record.title, "Property"), status];
 
   const description = Array.isArray(record.description)
-    ? record.description.filter((line) => typeof line === "string" && line.trim() !== "")
+    ? record.description.filter(
+        (line) => typeof line === "string" && line.trim() !== "",
+      )
     : [];
 
   return {
@@ -173,10 +181,17 @@ function parseRecords(records: unknown): Listing[] {
   return out;
 }
 
-function readVerification(payload: Record<string, unknown>, featuredCount: number): IdxVerification {
+function readVerification(
+  payload: Record<string, unknown>,
+  featuredCount: number,
+): IdxVerification {
   const raw = payload.verification;
   if (!raw || typeof raw !== "object") {
-    return { ...EMPTY_VERIFICATION, verified: featuredCount > 0, residential: featuredCount };
+    return {
+      ...EMPTY_VERIFICATION,
+      verified: featuredCount > 0,
+      residential: featuredCount,
+    };
   }
   const record = raw as Record<string, unknown>;
   return {
@@ -204,13 +219,16 @@ async function requestFeed(): Promise<IdxFeed> {
     // Older payloads only carried the flat list; derive the featured set locally.
     const featured = Array.isArray(payload.featured)
       ? parseRecords(payload.featured)
-      : listings.filter((listing) => listing.category.toLowerCase() === "residential");
+      : listings.filter(
+          (listing) => listing.category.toLowerCase() === "residential",
+        );
 
     return {
       listings,
       featured,
       configured: payload.configured !== false,
-      updatedAt: typeof payload.updatedAt === "string" ? payload.updatedAt : null,
+      updatedAt:
+        typeof payload.updatedAt === "string" ? payload.updatedAt : null,
       verification: readVerification(payload, featured.length),
     };
   } catch (error) {
@@ -241,7 +259,10 @@ const photoMemo = new Map<string, string[]>();
  * Full photo set for one listing, read from its MLS page.
  * Returns an empty list when nothing is available so callers can stay silent.
  */
-export async function loadListingPhotos(id: string, detailPath?: string): Promise<string[]> {
+export async function loadListingPhotos(
+  id: string,
+  detailPath?: string,
+): Promise<string[]> {
   if (!id || !detailPath) return [];
   const remembered = photoMemo.get(id);
   if (remembered) return remembered;
@@ -259,7 +280,8 @@ export async function loadListingPhotos(id: string, detailPath?: string): Promis
     const payload = (data ?? {}) as { photos?: unknown };
     const photos = Array.isArray(payload.photos)
       ? payload.photos.filter(
-          (photo): photo is string => typeof photo === "string" && /^https?:\/\//.test(photo),
+          (photo): photo is string =>
+            typeof photo === "string" && /^https?:\/\//.test(photo),
         )
       : [];
 

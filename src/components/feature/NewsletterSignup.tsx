@@ -7,7 +7,7 @@ const CONSENT_STATEMENT =
 
 export default function NewsletterSignup() {
   const { status, errorMsg, submit } = useFormSubmit(
-    "https://readdy.ai/api/form/davj4dmoc082o2i1k0r0"
+    "https://readdy.ai/api/form/davj4dmoc082o2i1k0r0",
   );
   const [consented, setConsented] = useState(false);
   const [showConsentError, setShowConsentError] = useState(false);
@@ -39,8 +39,8 @@ export default function NewsletterSignup() {
               Market insights, straight to your inbox.
             </h3>
             <p className="mt-3 max-w-md text-sm text-foreground-700 leading-relaxed">
-              Occasional updates on new listings, local market moves and Central New York
-              real estate. No spam, unsubscribe anytime.
+              Occasional updates on new listings, local market moves and Central
+              New York real estate. No spam, unsubscribe anytime.
             </p>
           </div>
 
@@ -52,8 +52,17 @@ export default function NewsletterSignup() {
               noValidate
             >
               <Honeypot fieldId="newsletter_website_alt" />
-              <input ref={stampRef} type="hidden" name="consent_timestamp" defaultValue="" />
-              <input type="hidden" name="consent_statement" value={CONSENT_STATEMENT} />
+              <input
+                ref={stampRef}
+                type="hidden"
+                name="consent_timestamp"
+                defaultValue=""
+              />
+              <input
+                type="hidden"
+                name="consent_statement"
+                value={CONSENT_STATEMENT}
+              />
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <label htmlFor="newsletter-email" className="sr-only">
@@ -114,7 +123,8 @@ export default function NewsletterSignup() {
               {showConsentError && (
                 <p className="mt-3 text-xs text-primary-700 flex items-center gap-2">
                   <i className="ri-error-warning-line" />
-                  Please tick the box to confirm you would like to receive marketing emails.
+                  Please tick the box to confirm you would like to receive
+                  marketing emails.
                 </p>
               )}
 

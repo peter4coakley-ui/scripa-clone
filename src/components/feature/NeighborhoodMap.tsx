@@ -7,11 +7,15 @@ export default function NeighborhoodMap() {
   const [activeName, setActiveName] = useState(NEIGHBORHOODS[0].name);
   const ref = useScrollReveal<HTMLDivElement>();
 
-  const active = NEIGHBORHOODS.find((n) => n.name === activeName) ?? NEIGHBORHOODS[0];
+  const active =
+    NEIGHBORHOODS.find((n) => n.name === activeName) ?? NEIGHBORHOODS[0];
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(active.mapQuery)}&z=12&output=embed`;
 
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+    <div
+      ref={ref}
+      className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+    >
       <div data-reveal className="lg:col-span-4 flex flex-col gap-2">
         {NEIGHBORHOODS.map((n) => {
           const isActive = n.name === active.name;
@@ -27,10 +31,14 @@ export default function NeighborhoodMap() {
               }`}
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="font-heading font-bold text-lg tracking-[-0.01em]">{n.name}</span>
+                <span className="font-heading font-bold text-lg tracking-[-0.01em]">
+                  {n.name}
+                </span>
                 <span
                   className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? "bg-primary-500 text-background-50" : "bg-background-200 text-foreground-700"
+                    isActive
+                      ? "bg-primary-500 text-background-50"
+                      : "bg-background-200 text-foreground-700"
                   }`}
                 >
                   <i className="ri-map-pin-2-line text-sm" />

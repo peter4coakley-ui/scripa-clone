@@ -2,7 +2,10 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import PageHero from "@/components/feature/PageHero";
 import ListingGrid from "@/components/feature/ListingGrid";
-import { ListingFeedFallback, ListingFeedSkeleton } from "@/components/feature/ListingFeedState";
+import {
+  ListingFeedFallback,
+  ListingFeedSkeleton,
+} from "@/components/feature/ListingFeedState";
 import CTABand from "@/components/feature/CTABand";
 import useScrollReveal from "@/hooks/useScrollReveal";
 import useIdxListings from "@/hooks/useIdxListings";
@@ -30,26 +33,32 @@ const PAGE_SIZE = 9;
 export default function ListingsPage() {
   const ref = useScrollReveal<HTMLDivElement>();
   const [params, setParams] = useSearchParams();
-  const { listings, featured, loading, error, isEmpty, reload } = useIdxListings();
+  const { listings, featured, loading, error, isEmpty, reload } =
+    useIdxListings();
 
   const search = parseSearchState(params);
   const searching = isSearchActive(search);
 
   const rawTab = params.get("type");
-  const tab: BrowseTab = rawTab === "commercial" || rawTab === "residential" ? rawTab : "all";
+  const tab: BrowseTab =
+    rawTab === "commercial" || rawTab === "residential" ? rawTab : "all";
 
   const cities = deriveCities(listings);
-  const commercial = listings.filter((listing) => listing.category.toLowerCase() === "commercial");
+  const commercial = listings.filter(
+    (listing) => listing.category.toLowerCase() === "commercial",
+  );
   const browseItems = tab === "commercial" ? commercial : featured;
 
   // Searching intentionally spans the whole verified feed, never just featured inventory.
   const items = searching ? filterListings(listings, search) : browseItems;
 
   const rawPage = Number(params.get("page") ?? "1");
-  const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
+  const page =
+    Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
   const visible = items.slice(0, page * PAGE_SIZE);
 
-  const feedEmpty = !loading && !error && listings.length === 0 && featured.length === 0;
+  const feedEmpty =
+    !loading && !error && listings.length === 0 && featured.length === 0;
 
   const updateSearch = (patch: Partial<PropertySearchState>) => {
     const next = applySearchToParams(params, { ...search, ...patch });
@@ -150,7 +159,10 @@ export default function ListingsPage() {
 
       <section className="bg-background-50 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14">
-          <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
+          <div
+            data-reveal
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8"
+          >
             <div>
               <h2 className="font-heading font-extrabold text-3xl md:text-5xl tracking-[-0.035em] text-foreground-950">
                 {heading}
@@ -243,7 +255,11 @@ export default function ListingsPage() {
         </div>
       </section>
 
-      <CTABand variant="red" eyebrow="Off market" title="Looking for something not listed here?" />
+      <CTABand
+        variant="red"
+        eyebrow="Off market"
+        title="Looking for something not listed here?"
+      />
     </div>
   );
 }

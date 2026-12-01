@@ -24,8 +24,7 @@ export default function RouteTransition() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Desktop page changes go straight through with no bar overlay.
-  const skipTransition = () =>
-    window.matchMedia("(min-width: 768px)").matches;
+  const skipTransition = () => window.matchMedia("(min-width: 768px)").matches;
 
   const getEls = () => ({
     root: rootRef.current,
@@ -44,7 +43,12 @@ export default function RouteTransition() {
     tlRef.current = tl;
     tl.set(root, { autoAlpha: 1 })
       .set(bars, { yPercent: 100 })
-      .to(bars, { yPercent: 0, duration: 0.55, ease: "power2.inOut", stagger: 0.08 })
+      .to(bars, {
+        yPercent: 0,
+        duration: 0.55,
+        ease: "power2.inOut",
+        stagger: 0.08,
+      })
       .add(() => {
         covered.current = true;
         mid();
@@ -68,7 +72,12 @@ export default function RouteTransition() {
     });
     tlRef.current = tl;
     tl.set(root, { autoAlpha: 1 })
-      .to(bars, { yPercent: -100, duration: 0.6, ease: "power2.inOut", stagger: 0.08 })
+      .to(bars, {
+        yPercent: -100,
+        duration: 0.6,
+        ease: "power2.inOut",
+        stagger: 0.08,
+      })
       .set(bars, { yPercent: 100 })
       .set(root, { autoAlpha: 0 });
   }, []);
@@ -137,7 +146,7 @@ export default function RouteTransition() {
     () => () => {
       tlRef.current?.kill();
     },
-    []
+    [],
   );
 
   return (

@@ -4,9 +4,21 @@ import CTABand from "@/components/feature/CTABand";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 const POSTS = [
-  { tag: "Market notes", title: "Story coming soon", body: "Local market updates from the team." },
-  { tag: "Commercial", title: "Story coming soon", body: "What we are seeing in industrial and retail." },
-  { tag: "Relocation", title: "Story coming soon", body: "Guides for owners moving into Central New York." },
+  {
+    tag: "Market notes",
+    title: "Story coming soon",
+    body: "Local market updates from the team.",
+  },
+  {
+    tag: "Commercial",
+    title: "Story coming soon",
+    body: "What we are seeing in industrial and retail.",
+  },
+  {
+    tag: "Relocation",
+    title: "Story coming soon",
+    body: "Guides for owners moving into Central New York.",
+  },
 ];
 
 export default function NewsPage() {
@@ -49,8 +61,12 @@ export default function NewsPage() {
                 <span className="rounded-full bg-background-50 border border-background-300 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-foreground-600 font-label">
                   {p.tag}
                 </span>
-                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">{p.title}</h3>
-                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">{p.body}</p>
+                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">
+                  {p.body}
+                </p>
                 <span className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold text-foreground-500">
                   Coming soon
                   <i className="ri-time-line" />
@@ -61,7 +77,11 @@ export default function NewsPage() {
         </div>
       </section>
 
-      <CTABand variant="red" eyebrow="Stay current" title="Want the market read right now?" />
+      <CTABand
+        variant="red"
+        eyebrow="Stay current"
+        title="Want the market read right now?"
+      />
     </div>
   );
 }

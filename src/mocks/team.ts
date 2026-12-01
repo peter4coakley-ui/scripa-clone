@@ -162,7 +162,8 @@ export const TEAM: TeamMember[] = [
     initials: "JG",
     photo:
       "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/195d215c-715e-4102-b54a-4fefe70d00fc_compressed_Jordan-Headshot--1.webp",
-    tagline: "Commercial and Residential Real Estate Across Central New York, Financial Analyst",
+    tagline:
+      "Commercial and Residential Real Estate Across Central New York, Financial Analyst",
     bio: "As a Financial Analyst at The Scripa Group, Jordan specializes in commercial investment property acquisitions. With a strong foundation in financial analysis, credit risk management, and loan management, he leverages his experience credentials as a New York State Licensed Real Estate Salesperson to contribute to the team’s success. With a background in both investment management and credit analysis, Jordan has developed a strong ability to work with complex financial data in fast-paced, high-stakes environments. Over the years, he has evaluated business performance, assessed risk exposure, and identified opportunities that support long-term value creation. His experience includes conducting in-depth financial statement reviews, building financial models, analyzing market trends, and presenting actionable recommendations to stakeholders. He takes pride in translating detailed analytics into clear, strategic insights that support informed decision-making and align with broader investment goals. He is deeply dedicated to ensuring the financial integrity of every transaction that passes through our brokerage or investment pipeline. From due diligence to final execution, Jordan reviews all financials with a fine-tooth comb—making sure every number makes sense, every deal is sound, and every investment is aligned with clients’ best interests.",
     phoneDisplay: "(315)-396-8565",
     phoneHref: "tel:+13153968565",

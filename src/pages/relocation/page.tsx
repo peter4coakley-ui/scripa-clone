@@ -2,12 +2,30 @@ import { useEffect } from "react";
 import GuideLayout from "@/components/feature/GuideLayout";
 
 const STEPS = [
-  { title: "Start with a call", body: "Tell us what you need and when you need to be here. We build the timeline around you." },
-  { title: "Market overview", body: "Neighborhoods, commute, and where your budget lands before you start driving." },
-  { title: "Shortlist", body: "We narrow the list so your trip is focused, not exhausting." },
-  { title: "Tour day", body: "Showings stacked back to back so one visit does the work of three." },
-  { title: "If the business moves too", body: "We run the commercial search and the residential search in parallel." },
-  { title: "Settle in", body: "Local contacts and practical answers to get you up and running fast." },
+  {
+    title: "Start with a call",
+    body: "Tell us what you need and when you need to be here. We build the timeline around you.",
+  },
+  {
+    title: "Market overview",
+    body: "Neighborhoods, commute, and where your budget lands before you start driving.",
+  },
+  {
+    title: "Shortlist",
+    body: "We narrow the list so your trip is focused, not exhausting.",
+  },
+  {
+    title: "Tour day",
+    body: "Showings stacked back to back so one visit does the work of three.",
+  },
+  {
+    title: "If the business moves too",
+    body: "We run the commercial search and the residential search in parallel.",
+  },
+  {
+    title: "Settle in",
+    body: "Local contacts and practical answers to get you up and running fast.",
+  },
 ];
 
 export default function RelocationPage() {

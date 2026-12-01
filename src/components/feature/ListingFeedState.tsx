@@ -129,7 +129,10 @@ export function ListingFeedSkeleton({
   const dark = variant === "dark";
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
+    <div
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      aria-hidden="true"
+    >
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
@@ -139,11 +142,35 @@ export function ListingFeedSkeleton({
               : "rounded-[28px] overflow-hidden border border-background-200 bg-background-50 animate-pulse"
           }
         >
-          <div className={dark ? "aspect-[4/3] w-full bg-background-50/10" : "aspect-[4/3] w-full bg-background-200"} />
+          <div
+            className={
+              dark
+                ? "aspect-[4/3] w-full bg-background-50/10"
+                : "aspect-[4/3] w-full bg-background-200"
+            }
+          />
           <div className="p-6 space-y-3">
-            <div className={dark ? "h-4 w-3/4 rounded bg-background-50/10" : "h-4 w-3/4 rounded bg-background-200"} />
-            <div className={dark ? "h-3 w-1/2 rounded bg-background-50/10" : "h-3 w-1/2 rounded bg-background-200"} />
-            <div className={dark ? "h-3 w-2/3 rounded bg-background-50/10" : "h-3 w-2/3 rounded bg-background-200"} />
+            <div
+              className={
+                dark
+                  ? "h-4 w-3/4 rounded bg-background-50/10"
+                  : "h-4 w-3/4 rounded bg-background-200"
+              }
+            />
+            <div
+              className={
+                dark
+                  ? "h-3 w-1/2 rounded bg-background-50/10"
+                  : "h-3 w-1/2 rounded bg-background-200"
+              }
+            />
+            <div
+              className={
+                dark
+                  ? "h-3 w-2/3 rounded bg-background-50/10"
+                  : "h-3 w-2/3 rounded bg-background-200"
+              }
+            />
           </div>
         </div>
       ))}

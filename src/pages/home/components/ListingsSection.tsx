@@ -2,15 +2,24 @@ import { useMemo } from "react";
 import useScrollReveal from "@/hooks/useScrollReveal";
 import useIdxListings from "@/hooks/useIdxListings";
 import ListingGrid, { ListingsLink } from "@/components/feature/ListingGrid";
-import { ListingFeedFallback, ListingFeedSkeleton } from "@/components/feature/ListingFeedState";
-import { DEFAULT_FILTERS, isFiltered as hasFilters, type PropertyFilters } from "@/lib/propertyFilters";
+import {
+  ListingFeedFallback,
+  ListingFeedSkeleton,
+} from "@/components/feature/ListingFeedState";
+import {
+  DEFAULT_FILTERS,
+  isFiltered as hasFilters,
+  type PropertyFilters,
+} from "@/lib/propertyFilters";
 import { CONTACT } from "@/mocks/site";
 
 interface ListingsSectionProps {
   filters?: PropertyFilters;
 }
 
-export default function ListingsSection({ filters = DEFAULT_FILTERS }: ListingsSectionProps) {
+export default function ListingsSection({
+  filters = DEFAULT_FILTERS,
+}: ListingsSectionProps) {
   const ref = useScrollReveal<HTMLElement>();
   const { listings, featured, loading, isEmpty, reload } = useIdxListings();
 
@@ -32,20 +41,31 @@ export default function ListingsSection({ filters = DEFAULT_FILTERS }: ListingsS
     const keyword = filters.keyword.trim().toLowerCase();
     return pool.filter((l) => {
       const matchType = filters.type === "all" || l.category === filters.type;
-      const matchLocation = filters.location === "all" || l.area === filters.location;
+      const matchLocation =
+        filters.location === "all" || l.area === filters.location;
       const matchKeyword =
         keyword === "" ||
-        [l.category, l.area, ...l.specs].join(" ").toLowerCase().includes(keyword);
+        [l.category, l.area, ...l.specs]
+          .join(" ")
+          .toLowerCase()
+          .includes(keyword);
       return matchType && matchLocation && matchKeyword;
     });
   }, [filters, pool]);
 
   return (
-    <section id="listings" ref={ref} className="bg-background-100 py-20 md:py-28 scroll-mt-24">
+    <section
+      id="listings"
+      ref={ref}
+      className="bg-background-100 py-20 md:py-28 scroll-mt-24"
+    >
       <div className="px-6 md:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
+            <div
+              data-reveal
+              className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
+            >
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               Featured listings
             </div>
@@ -115,8 +135,8 @@ export default function ListingsSection({ filters = DEFAULT_FILTERS }: ListingsS
               No matches right now
             </h3>
             <p className="mt-2 text-foreground-700 max-w-md mx-auto">
-              New inventory lands often. Tell us what you are after and we will watch the
-              market for you.
+              New inventory lands often. Tell us what you are after and we will
+              watch the market for you.
             </p>
             <a
               href={CONTACT.phoneHref}
@@ -128,8 +148,13 @@ export default function ListingsSection({ filters = DEFAULT_FILTERS }: ListingsS
           </div>
         )}
 
-        <div data-reveal className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <p className="text-foreground-600 text-sm">Want something specific?</p>
+        <div
+          data-reveal
+          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
+          <p className="text-foreground-600 text-sm">
+            Want something specific?
+          </p>
           <a
             href={CONTACT.phoneHref}
             className="inline-flex items-center gap-2 text-foreground-950 font-semibold text-sm hover:text-primary-500 transition-colors cursor-pointer"

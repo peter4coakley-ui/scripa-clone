@@ -8,7 +8,12 @@ const STATS = [
   { value: 25, suffix: "+", label: "Years in Central New York", accent: true },
   { value: 4, suffix: "", label: "Core Service Lines", accent: false },
   { value: 8, suffix: "", label: "Neighborhoods Covered", accent: false },
-  { value: 2, suffix: "", label: "Sectors: Commercial & Residential", accent: false },
+  {
+    value: 2,
+    suffix: "",
+    label: "Sectors: Commercial & Residential",
+    accent: false,
+  },
 ];
 
 /** Dark band with numbers that count up when it scrolls into view. */
@@ -39,7 +44,10 @@ export default function StatsBand() {
   }, []);
 
   return (
-    <section ref={ref} className="relative bg-foreground-950 text-background-50 overflow-hidden">
+    <section
+      ref={ref}
+      className="relative bg-foreground-950 text-background-50 overflow-hidden"
+    >
       <div className="absolute inset-0 grain-overlay opacity-15 pointer-events-none" />
       <div className="relative z-10 px-6 md:px-10 lg:px-14 py-20 md:py-24">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
@@ -47,7 +55,11 @@ export default function StatsBand() {
             <div key={s.label} className="flex flex-col">
               <div className="font-heading font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-[-0.04em] leading-none">
                 <span data-count={s.value}>0</span>
-                <span className={s.accent ? "text-[#ff0000]" : "text-primary-500"}>{s.suffix}</span>
+                <span
+                  className={s.accent ? "text-[#ff0000]" : "text-primary-500"}
+                >
+                  {s.suffix}
+                </span>
               </div>
               <p className="mt-4 text-[11px] uppercase tracking-[0.22em] text-background-300 font-label max-w-[16ch]">
                 {s.label}

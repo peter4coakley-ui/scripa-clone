@@ -48,14 +48,18 @@ export default function useFormSubmit(endpoint: string) {
         parsed = null;
       }
 
-      const serverMsg = parsed?.meta?.message || parsed?.meta?.detail || responseText || "";
+      const serverMsg =
+        parsed?.meta?.message || parsed?.meta?.detail || responseText || "";
 
       if (response.ok && parsed?.code === "OK") {
         setStatus("success");
         form.reset();
       } else {
         setStatus("error");
-        setErrorMsg(serverMsg || "Something went wrong. Please try again or call us directly.");
+        setErrorMsg(
+          serverMsg ||
+            "Something went wrong. Please try again or call us directly.",
+        );
       }
     } catch {
       setStatus("error");

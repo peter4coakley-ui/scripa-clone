@@ -28,16 +28,20 @@ export default function StandardizedOperatingProcedurePage() {
 
       <section className="bg-background-50 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14 max-w-3xl">
-          <div data-reveal className="rounded-[28px] bg-background-100 border border-background-200 p-7 md:p-10">
+          <div
+            data-reveal
+            className="rounded-[28px] bg-background-100 border border-background-200 p-7 md:p-10"
+          >
             <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               Disclosure
             </div>
             {/* PLACEHOLDER: insert the official Standardized Operating Procedure disclosure text supplied by the client or their counsel */}
             <p className="text-foreground-700 leading-relaxed">
-              The official Standardized Operating Procedure disclosure text from The Scripa
-              Group will be published here in full. If you need a copy before it is posted,
-              contact the office and we will send it straight over.
+              The official Standardized Operating Procedure disclosure text from
+              The Scripa Group will be published here in full. If you need a
+              copy before it is posted, contact the office and we will send it
+              straight over.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -57,7 +61,10 @@ export default function StandardizedOperatingProcedurePage() {
                   </span>
                 </span>
               </a>
-              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-4 group cursor-pointer">
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="flex items-center gap-4 group cursor-pointer"
+              >
                 <span className="w-11 h-11 rounded-2xl bg-foreground-950 text-background-50 flex items-center justify-center shrink-0">
                   <i className="ri-mail-fill text-lg" />
                 </span>
@@ -92,7 +99,11 @@ export default function StandardizedOperatingProcedurePage() {
         </div>
       </section>
 
-      <CTABand variant="dark" eyebrow="Questions" title="Happy to walk you through it." />
+      <CTABand
+        variant="dark"
+        eyebrow="Questions"
+        title="Happy to walk you through it."
+      />
     </div>
   );
 }

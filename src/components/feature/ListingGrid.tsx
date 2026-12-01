@@ -2,7 +2,11 @@ import { Link } from "react-router-dom";
 import { LISTINGS, type Listing } from "@/mocks/listings";
 import { listingTitle } from "@/lib/listing";
 
-export default function ListingGrid({ items = LISTINGS }: { items?: Listing[] }) {
+export default function ListingGrid({
+  items = LISTINGS,
+}: {
+  items?: Listing[];
+}) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {items.map((l, i) => {
@@ -84,7 +88,11 @@ export default function ListingGrid({ items = LISTINGS }: { items?: Listing[] })
                       : "border-background-300 text-foreground-700 group-hover:bg-primary-500 group-hover:text-background-50 group-hover:border-primary-500"
                   }`}
                 >
-                  <i className={isSlot ? "ri-phone-line" : "ri-arrow-right-up-line"} />
+                  <i
+                    className={
+                      isSlot ? "ri-phone-line" : "ri-arrow-right-up-line"
+                    }
+                  />
                 </span>
               </div>
               <div className="mt-5 pt-4 border-t border-background-200 flex flex-wrap items-center gap-3">
@@ -133,7 +141,11 @@ export default function ListingGrid({ items = LISTINGS }: { items?: Listing[] })
   );
 }
 
-export function ListingsLink({ label = "See all listings" }: { label?: string }) {
+export function ListingsLink({
+  label = "See all listings",
+}: {
+  label?: string;
+}) {
   return (
     <Link
       to="/listings"

@@ -29,7 +29,9 @@ export default function useIdxListings(): UseIdxListingsResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [configured, setConfigured] = useState(true);
-  const [verification, setVerification] = useState<IdxVerification>(EMPTY_FEED.verification);
+  const [verification, setVerification] = useState<IdxVerification>(
+    EMPTY_FEED.verification,
+  );
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {

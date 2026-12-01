@@ -29,9 +29,12 @@ export default function Layout({ children }: LayoutProps) {
   // Magnetic pull on elements tagged with [data-magnetic].
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return undefined;
 
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
+    const els = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-magnetic]"),
+    );
     const cleanups = els.map((el) => {
       const strength = Number(el.dataset.magnetic) || 0.3;
       const onMove = (e: MouseEvent) => {

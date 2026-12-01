@@ -9,7 +9,10 @@ interface AgentListingsSectionProps {
   items: typeof LISTINGS;
 }
 
-export default function AgentListingsSection({ member, items }: AgentListingsSectionProps) {
+export default function AgentListingsSection({
+  member,
+  items,
+}: AgentListingsSectionProps) {
   const first = member.name.split(" ")[0];
   const mine =
     member.listingIds.length > 0
@@ -55,9 +58,9 @@ export default function AgentListingsSection({ member, items }: AgentListingsSec
               No active listings right now
             </h3>
             <p className="mt-4 max-w-xl mx-auto text-foreground-700 leading-relaxed">
-              {first} does not have any active listings at the moment. New inventory comes on
-              regularly, so check back soon or reach out and we will walk you through what is
-              heading to market next.
+              {first} does not have any active listings at the moment. New
+              inventory comes on regularly, so check back soon or reach out and
+              we will walk you through what is heading to market next.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link

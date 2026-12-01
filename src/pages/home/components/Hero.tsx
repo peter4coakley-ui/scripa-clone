@@ -18,7 +18,15 @@ export default function Hero() {
       gsap.fromTo(
         ".hero-fade",
         { opacity: 0, y: 26 },
-        { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: "power3.out", delay: 0.35, clearProps: "all" }
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          stagger: 0.09,
+          ease: "power3.out",
+          delay: 0.35,
+          clearProps: "all",
+        },
       );
     }, rootRef);
     return () => ctx.revert();

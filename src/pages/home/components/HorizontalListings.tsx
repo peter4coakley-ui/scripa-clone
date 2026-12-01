@@ -3,7 +3,10 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useIdxListings from "@/hooks/useIdxListings";
-import { ListingFeedFallback, ListingFeedSkeleton } from "@/components/feature/ListingFeedState";
+import {
+  ListingFeedFallback,
+  ListingFeedSkeleton,
+} from "@/components/feature/ListingFeedState";
 import { listingTitle } from "@/lib/listing";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +35,8 @@ export default function HorizontalListings() {
     const mm = gsap.matchMedia();
 
     mm.add("(min-width: 1024px)", () => {
-      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const getDistance = () =>
+        Math.max(0, track.scrollWidth - window.innerWidth);
 
       // Give the section extra scroll height so the sticky panel has room to travel.
       const setHeight = () => {
@@ -67,7 +71,10 @@ export default function HorizontalListings() {
   }, [count]);
 
   return (
-    <section ref={sectionRef} className="relative bg-foreground-950 text-background-50">
+    <section
+      ref={sectionRef}
+      className="relative bg-foreground-950 text-background-50"
+    >
       <div className="relative lg:sticky lg:top-0 lg:min-h-screen flex flex-col justify-center py-20 lg:py-0 overflow-hidden">
         <div className="absolute inset-0 grain-overlay opacity-10 pointer-events-none" />
 
@@ -95,7 +102,10 @@ export default function HorizontalListings() {
           {loading ? (
             <div className="flex gap-5 lg:gap-6 overflow-hidden">
               {[0, 1, 2].map((key) => (
-                <div key={key} className="shrink-0 w-[280px] sm:w-[340px] lg:w-[380px]">
+                <div
+                  key={key}
+                  className="shrink-0 w-[280px] sm:w-[340px] lg:w-[380px]"
+                >
                   <div className="aspect-[4/5] rounded-[28px] bg-background-50/[0.06] border border-background-50/10 animate-pulse" />
                 </div>
               ))}

@@ -2,12 +2,30 @@ import { useEffect } from "react";
 import GuideLayout from "@/components/feature/GuideLayout";
 
 const STEPS = [
-  { title: "Pricing strategy", body: "Real numbers from real comps, not a wish. The right price brings the right buyers." },
-  { title: "Prep and presentation", body: "Small fixes that move the needle before a single photo is taken." },
-  { title: "Photography and marketing", body: "Show it well and put it in front of the buyers most likely to move." },
-  { title: "Showings and feedback", body: "We keep you posted on what buyers are actually saying after they walk through." },
-  { title: "Offers and negotiation", body: "Price matters, and so do terms, timelines, and contingencies." },
-  { title: "Closing", body: "We keep the schedule tight and everyone on the same page through closing." },
+  {
+    title: "Pricing strategy",
+    body: "Real numbers from real comps, not a wish. The right price brings the right buyers.",
+  },
+  {
+    title: "Prep and presentation",
+    body: "Small fixes that move the needle before a single photo is taken.",
+  },
+  {
+    title: "Photography and marketing",
+    body: "Show it well and put it in front of the buyers most likely to move.",
+  },
+  {
+    title: "Showings and feedback",
+    body: "We keep you posted on what buyers are actually saying after they walk through.",
+  },
+  {
+    title: "Offers and negotiation",
+    body: "Price matters, and so do terms, timelines, and contingencies.",
+  },
+  {
+    title: "Closing",
+    body: "We keep the schedule tight and everyone on the same page through closing.",
+  },
 ];
 
 export default function SellerGuidePage() {

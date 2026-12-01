@@ -31,7 +31,8 @@ export default function SoldStrip() {
             </h2>
           </div>
           <p data-reveal className="max-w-sm text-foreground-700 md:text-right">
-            A sample of properties we recently moved for owners across Central New York.
+            A sample of properties we recently moved for owners across Central
+            New York.
           </p>
         </div>
 

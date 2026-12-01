@@ -11,12 +11,22 @@ interface PageHeroProps {
 /**
  * Shared inner-page hero: dark image backdrop, eyebrow, oversized headline.
  */
-export default function PageHero({ eyebrow, title, subtitle, image, children }: PageHeroProps) {
+export default function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  image,
+  children,
+}: PageHeroProps) {
   return (
     <section className="relative w-full overflow-hidden bg-foreground-950 text-background-50">
       {image && (
         <div className="absolute inset-0">
-          <img src={image} alt="" className="w-full h-full object-cover object-center opacity-60" />
+          <img
+            src={image}
+            alt=""
+            className="w-full h-full object-cover object-center opacity-60"
+          />
           <div className="absolute inset-0 bg-gradient-to-b from-foreground-950/70 via-foreground-950/70 to-foreground-950" />
         </div>
       )}

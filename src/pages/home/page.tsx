@@ -11,7 +11,8 @@ import SoldStrip from "./components/SoldStrip";
 
 export default function Home() {
   useEffect(() => {
-    document.title = "The Scripa Group | Commercial & Residential Real Estate, Brewerton NY";
+    document.title =
+      "The Scripa Group | Commercial & Residential Real Estate, Brewerton NY";
   }, []);
 
   return (

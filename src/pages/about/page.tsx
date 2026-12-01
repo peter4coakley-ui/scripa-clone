@@ -5,10 +5,26 @@ import CTABand from "@/components/feature/CTABand";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 const VALUES = [
-  { icon: "ri-team-line", title: "One Team", body: "Together, Everyone Achieves More. Every deal gets the whole bench, not one agent." },
-  { icon: "ri-map-pin-2-line", title: "Local First", body: "We work where we live. Brewerton and Central New York, street by street." },
-  { icon: "ri-line-chart-line", title: "Straight Numbers", body: "Real comps and real timelines. No inflated expectations to win a listing." },
-  { icon: "ri-time-line", title: "Long Game", body: "Most of our business comes from people we already worked with." },
+  {
+    icon: "ri-team-line",
+    title: "One Team",
+    body: "Together, Everyone Achieves More. Every deal gets the whole bench, not one agent.",
+  },
+  {
+    icon: "ri-map-pin-2-line",
+    title: "Local First",
+    body: "We work where we live. Brewerton and Central New York, street by street.",
+  },
+  {
+    icon: "ri-line-chart-line",
+    title: "Straight Numbers",
+    body: "Real comps and real timelines. No inflated expectations to win a listing.",
+  },
+  {
+    icon: "ri-time-line",
+    title: "Long Game",
+    body: "Most of our business comes from people we already worked with.",
+  },
 ];
 
 export default function AboutPage() {
@@ -36,7 +52,10 @@ export default function AboutPage() {
       <section className="bg-background-50 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
+            <div
+              data-reveal
+              className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
+            >
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               The founders
             </div>
@@ -46,14 +65,20 @@ export default function AboutPage() {
             >
               Joe Scripa
             </h2>
-            <p data-reveal className="mt-6 text-lg md:text-xl text-foreground-700 leading-relaxed max-w-xl">
-              A real estate expert and strategic advisor with over 25 years of industry
-              experience.
+            <p
+              data-reveal
+              className="mt-6 text-lg md:text-xl text-foreground-700 leading-relaxed max-w-xl"
+            >
+              A real estate expert and strategic advisor with over 25 years of
+              industry experience.
             </p>
-            <p data-reveal className="mt-5 text-foreground-700 leading-relaxed max-w-xl">
-              Joe has guided clients through relocation, expansion, and the deals
-              that come with growth. The approach is simple: understand the goal, map the
-              options, and stay in the room until it closes.
+            <p
+              data-reveal
+              className="mt-5 text-foreground-700 leading-relaxed max-w-xl"
+            >
+              Joe has guided clients through relocation, expansion, and the
+              deals that come with growth. The approach is simple: understand
+              the goal, map the options, and stay in the room until it closes.
             </p>
             <div data-reveal className="mt-8">
               <Link
@@ -67,7 +92,10 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div data-reveal className="rounded-[36px] overflow-hidden aspect-[4/3] bg-background-200">
+            <div
+              data-reveal
+              className="rounded-[36px] overflow-hidden aspect-[4/3] bg-background-200"
+            >
               <img
                 src="https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/3929a33f-9e05-4537-8dca-e6873c6dca27_compressed_Joe-Headshot-office.webp"
                 alt="Joe Scripa, founder of The Scripa Group"
@@ -82,7 +110,10 @@ export default function AboutPage() {
       <section className="bg-background-100 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <div data-reveal className="rounded-[36px] overflow-hidden aspect-[4/3] bg-background-200">
+            <div
+              data-reveal
+              className="rounded-[36px] overflow-hidden aspect-[4/3] bg-background-200"
+            >
               <img
                 src="https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/af487d48-fd0f-4d80-ae4b-03dde1a706da_compressed_IMG_8973-1.webp"
                 alt="Nicole Bronner, co-founder of The Scripa Group"
@@ -99,10 +130,16 @@ export default function AboutPage() {
             >
               Nicole &ldquo;Nikki&rdquo; Bronner
             </h2>
-            <p data-reveal className="mt-6 text-lg md:text-xl text-foreground-700 leading-relaxed max-w-xl">
+            <p
+              data-reveal
+              className="mt-6 text-lg md:text-xl text-foreground-700 leading-relaxed max-w-xl"
+            >
               Founding Agent of The Scripa Group.
             </p>
-            <p data-reveal className="mt-5 text-foreground-700 leading-relaxed max-w-xl">
+            <p
+              data-reveal
+              className="mt-5 text-foreground-700 leading-relaxed max-w-xl"
+            >
               Bio coming soon.
             </p>
           </div>
@@ -127,15 +164,23 @@ export default function AboutPage() {
                 <span className="w-12 h-12 rounded-2xl bg-foreground-950 text-background-50 flex items-center justify-center">
                   <i className={`${v.icon} text-xl`} />
                 </span>
-                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">{v.title}</h3>
-                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">{v.body}</p>
+                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">
+                  {v.title}
+                </h3>
+                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">
+                  {v.body}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <CTABand variant="red" eyebrow="Let's talk" title="Tell us what you are planning." />
+      <CTABand
+        variant="red"
+        eyebrow="Let's talk"
+        title="Tell us what you are planning."
+      />
     </div>
   );
 }

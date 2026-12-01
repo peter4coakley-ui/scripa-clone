@@ -34,11 +34,16 @@ export default function Navbar() {
                 : "w-auto gap-1 px-2 py-2"
             }`}
           >
-            <Link to="/" className="flex items-center pl-1.5 pr-3 py-1 rounded-full cursor-pointer shrink-0">
+            <Link
+              to="/"
+              className="flex items-center pl-1.5 pr-3 py-1 rounded-full cursor-pointer shrink-0"
+            >
               <Logo variant="dark" size="sm" />
             </Link>
 
-            <div className={`hidden md:block w-px h-6 bg-foreground-950/10 mx-1 shrink-0 ${atTop ? "" : "opacity-0"}`} />
+            <div
+              className={`hidden md:block w-px h-6 bg-foreground-950/10 mx-1 shrink-0 ${atTop ? "" : "opacity-0"}`}
+            />
 
             <nav className="hidden md:flex items-center shrink-0">
               {NAV_LINKS.map((l) =>
@@ -53,18 +58,24 @@ export default function Navbar() {
                       to={l.to}
                       className={({ isActive }) =>
                         `flex items-center gap-1 text-[13px] font-medium tracking-tight whitespace-nowrap cursor-pointer transition-colors px-3.5 py-2 rounded-full ${
-                          isActive ? "text-foreground-950" : "text-foreground-700 hover:text-foreground-950"
+                          isActive
+                            ? "text-foreground-950"
+                            : "text-foreground-700 hover:text-foreground-950"
                         }`
                       }
                     >
                       {l.label}
-                      <i className={`ri-arrow-down-s-line text-[14px] transition-transform ${openMenu === l.to ? "rotate-180" : ""}`} />
+                      <i
+                        className={`ri-arrow-down-s-line text-[14px] transition-transform ${openMenu === l.to ? "rotate-180" : ""}`}
+                      />
                     </NavLink>
                     {openMenu === l.to && (
                       <div className="absolute left-0 top-full pt-3">
                         <div
                           className={`rounded-2xl glass-light soft-glow p-2 ${
-                            l.dropdown.length > 5 ? "grid grid-cols-2 gap-1 w-[380px]" : "flex flex-col w-64"
+                            l.dropdown.length > 5
+                              ? "grid grid-cols-2 gap-1 w-[380px]"
+                              : "flex flex-col w-64"
                           }`}
                         >
                           {l.dropdown.map((d) => (
@@ -87,19 +98,23 @@ export default function Navbar() {
                     to={l.to}
                     className={({ isActive }) =>
                       `text-[13px] font-medium tracking-tight whitespace-nowrap cursor-pointer transition-colors px-3.5 py-2 rounded-full ${
-                        isActive ? "text-foreground-950" : "text-foreground-700 hover:text-foreground-950"
+                        isActive
+                          ? "text-foreground-950"
+                          : "text-foreground-700 hover:text-foreground-950"
                       }`
                     }
                   >
                     {l.label}
                   </NavLink>
-                )
+                ),
               )}
             </nav>
 
             <div
               className={`hidden lg:flex items-center gap-2 pl-3 pr-3 py-1 rounded-full shrink-0 transition-all duration-500 overflow-hidden ${
-                atTop ? "opacity-100 max-w-[220px]" : "opacity-0 max-w-0 px-0 pointer-events-none"
+                atTop
+                  ? "opacity-100 max-w-[220px]"
+                  : "opacity-0 max-w-0 px-0 pointer-events-none"
               }`}
             >
               <span className="relative flex w-2 h-2">
@@ -125,7 +140,11 @@ export default function Navbar() {
               className="md:hidden w-9 h-9 flex items-center justify-center rounded-full cursor-pointer text-foreground-950 hover:bg-foreground-950/5 shrink-0 ml-auto"
               aria-label="Toggle menu"
             >
-              <i className={open ? "ri-close-line text-lg" : "ri-menu-line text-lg"} />
+              <i
+                className={
+                  open ? "ri-close-line text-lg" : "ri-menu-line text-lg"
+                }
+              />
             </button>
           </div>
         </div>
@@ -133,17 +152,24 @@ export default function Navbar() {
 
       {open && (
         <div className="fixed inset-0 z-40 md:hidden">
-          <div className="absolute inset-0 bg-foreground-950/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div
+            className="absolute inset-0 bg-foreground-950/50 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+          />
           <div className="absolute top-20 left-3 right-3 max-h-[70vh] overflow-y-auto rounded-3xl glass-light soft-glow p-4 flex flex-col gap-1">
             {NAV_LINKS.map((l) =>
               l.dropdown ? (
                 <div key={l.to}>
                   <button
-                    onClick={() => setMobileMenu(mobileMenu === l.to ? null : l.to)}
+                    onClick={() =>
+                      setMobileMenu(mobileMenu === l.to ? null : l.to)
+                    }
                     className="w-full flex items-center justify-between rounded-full hover:bg-foreground-950/5 px-5 py-3.5 text-foreground-800 text-[15px] font-medium cursor-pointer"
                   >
                     {l.label}
-                    <i className={`ri-arrow-down-s-line transition-transform ${mobileMenu === l.to ? "rotate-180" : ""}`} />
+                    <i
+                      className={`ri-arrow-down-s-line transition-transform ${mobileMenu === l.to ? "rotate-180" : ""}`}
+                    />
                   </button>
                   {mobileMenu === l.to && (
                     <div className="pl-4 flex flex-col">
@@ -168,7 +194,7 @@ export default function Navbar() {
                   {l.label}
                   <i className="ri-arrow-right-line text-foreground-400" />
                 </Link>
-              )
+              ),
             )}
             <a
               href={CONTACT.phoneHref}

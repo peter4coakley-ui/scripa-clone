@@ -7,10 +7,17 @@ export default function ServicesSection() {
   const ref = useScrollReveal<HTMLElement>();
 
   return (
-    <section id="services" ref={ref} className="bg-background-50 py-20 md:py-28">
+    <section
+      id="services"
+      ref={ref}
+      className="bg-background-50 py-20 md:py-28"
+    >
       <div className="px-6 md:px-10 lg:px-14">
         <div className="mb-12 max-w-3xl">
-          <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
+          <div
+            data-reveal
+            className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
+          >
             <span className="w-2 h-2 rounded-full bg-primary-500" />
             What we do
           </div>
@@ -59,7 +66,9 @@ export default function ServicesSection() {
                   <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-primary-400 font-label">
                     {s.tagline}
                   </p>
-                  <p className="mt-3 text-sm text-background-200 leading-relaxed">{s.desc}</p>
+                  <p className="mt-3 text-sm text-background-200 leading-relaxed">
+                    {s.desc}
+                  </p>
                   <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold text-background-50">
                     Learn more
                     <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
@@ -70,7 +79,10 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        <div data-reveal className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[28px] bg-background-100 border border-background-200 px-6 md:px-9 py-6">
+        <div
+          data-reveal
+          className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[28px] bg-background-100 border border-background-200 px-6 md:px-9 py-6"
+        >
           <p className="text-foreground-700 text-center sm:text-left">
             Not sure where you fit? A quick call usually sorts it out.
           </p>

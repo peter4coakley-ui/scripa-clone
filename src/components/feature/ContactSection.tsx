@@ -6,7 +6,9 @@ interface ContactSectionProps {
   withForm?: boolean;
 }
 
-export default function ContactSection({ withForm = true }: ContactSectionProps) {
+export default function ContactSection({
+  withForm = true,
+}: ContactSectionProps) {
   const ref = useScrollReveal<HTMLElement>();
 
   return (
@@ -14,7 +16,10 @@ export default function ContactSection({ withForm = true }: ContactSectionProps)
       <div className="px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
-            <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
+            <div
+              data-reveal
+              className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
+            >
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               Contact
             </div>
@@ -28,7 +33,10 @@ export default function ContactSection({ withForm = true }: ContactSectionProps)
             </h2>
 
             <div data-reveal className="mt-9 space-y-5">
-              <a href={CONTACT.phoneHref} className="flex items-start gap-4 group cursor-pointer">
+              <a
+                href={CONTACT.phoneHref}
+                className="flex items-start gap-4 group cursor-pointer"
+              >
                 <span className="w-11 h-11 flex items-center justify-center rounded-2xl bg-primary-500 text-background-50 shrink-0">
                   <i className="ri-phone-fill text-lg" />
                 </span>
@@ -58,7 +66,10 @@ export default function ContactSection({ withForm = true }: ContactSectionProps)
                 </address>
               </div>
 
-              <a href={`mailto:${CONTACT.email}`} className="flex items-start gap-4 group cursor-pointer">
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="flex items-start gap-4 group cursor-pointer"
+              >
                 <span className="w-11 h-11 flex items-center justify-center rounded-2xl bg-background-200 text-foreground-950 shrink-0">
                   <i className="ri-mail-fill text-lg" />
                 </span>
@@ -75,7 +86,10 @@ export default function ContactSection({ withForm = true }: ContactSectionProps)
           </div>
 
           <div className="lg:col-span-7">
-            <div data-reveal className="rounded-[28px] overflow-hidden border border-background-200 aspect-[16/10] bg-background-200 mb-6">
+            <div
+              data-reveal
+              className="rounded-[28px] overflow-hidden border border-background-200 aspect-[16/10] bg-background-200 mb-6"
+            >
               <iframe
                 title="The Scripa Group office location"
                 src={`https://www.google.com/maps?q=${CONTACT.mapsQuery}&z=14&output=embed`}

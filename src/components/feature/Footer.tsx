@@ -18,8 +18,8 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-4">
             <Logo variant="dark" size="md" />
             <p className="mt-6 max-w-xs text-foreground-700 leading-relaxed">
-              Commercial and residential real estate brokerage serving Brewerton and
-              Central New York.
+              Commercial and residential real estate brokerage serving Brewerton
+              and Central New York.
             </p>
             <div className="mt-6">
               <SocialLinks variant="light" size="sm" />
@@ -31,14 +31,20 @@ export default function Footer() {
 
           <nav className="md:col-span-2" aria-label="Services">
             <h4 className="text-[11px] uppercase tracking-[0.28em] text-foreground-500 font-label mb-4">
-              <Link to="/commercial-services" className="cursor-pointer hover:text-primary-500 transition-colors">
+              <Link
+                to="/commercial-services"
+                className="cursor-pointer hover:text-primary-500 transition-colors"
+              >
                 Services
               </Link>
             </h4>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_SERVICES.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+                  <Link
+                    to={l.to}
+                    className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -48,14 +54,20 @@ export default function Footer() {
 
           <nav className="md:col-span-2" aria-label="Company">
             <h4 className="text-[11px] uppercase tracking-[0.28em] text-foreground-500 font-label mb-4">
-              <Link to="/about" className="cursor-pointer hover:text-primary-500 transition-colors">
+              <Link
+                to="/about"
+                className="cursor-pointer hover:text-primary-500 transition-colors"
+              >
                 Company
               </Link>
             </h4>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_COMPANY.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+                  <Link
+                    to={l.to}
+                    className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -65,14 +77,20 @@ export default function Footer() {
 
           <nav className="md:col-span-2" aria-label="Resources">
             <h4 className="text-[11px] uppercase tracking-[0.28em] text-foreground-500 font-label mb-4">
-              <Link to="/resources" className="cursor-pointer hover:text-primary-500 transition-colors">
+              <Link
+                to="/resources"
+                className="cursor-pointer hover:text-primary-500 transition-colors"
+              >
                 Resources
               </Link>
             </h4>
             <ul className="space-y-2.5 text-sm">
               {FOOTER_RESOURCES.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+                  <Link
+                    to={l.to}
+                    className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -82,7 +100,10 @@ export default function Footer() {
 
           <div className="col-span-2 md:col-span-2">
             <h4 className="text-[11px] uppercase tracking-[0.28em] text-foreground-500 font-label mb-4">
-              <Link to="/contact" className="cursor-pointer hover:text-primary-500 transition-colors">
+              <Link
+                to="/contact"
+                className="cursor-pointer hover:text-primary-500 transition-colors"
+              >
                 Visit us
               </Link>
             </h4>
@@ -120,7 +141,10 @@ export default function Footer() {
             © {new Date().getFullYear()} {CONTACT.brand}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-            <Link to="/" className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+            <Link
+              to="/"
+              className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+            >
               Home
             </Link>
             <Link
@@ -129,10 +153,16 @@ export default function Footer() {
             >
               Standardized Operating Procedure
             </Link>
-            <Link to="/about" className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+            <Link
+              to="/about"
+              className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+            >
               About
             </Link>
-            <Link to="/contact" className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer">
+            <Link
+              to="/contact"
+              className="text-foreground-700 hover:text-primary-500 transition-colors cursor-pointer"
+            >
               Contact
             </Link>
           </div>
@@ -149,11 +179,17 @@ export default function Footer() {
               className="inline-flex items-center gap-1.5 text-foreground-600 hover:text-primary-500 transition-colors cursor-pointer"
             >
               <span className="w-4 h-4 flex items-center justify-center">
-                <i className="ri-lock-2-line text-[13px]" aria-hidden="true"></i>
+                <i
+                  className="ri-lock-2-line text-[13px]"
+                  aria-hidden="true"
+                ></i>
               </span>
               Admin Login
             </a>
-            <span className="hidden sm:block w-px h-3 bg-background-400" aria-hidden="true"></span>
+            <span
+              className="hidden sm:block w-px h-3 bg-background-400"
+              aria-hidden="true"
+            ></span>
             <a
               href="https://nocoos.com"
               target="_blank"

@@ -25,7 +25,10 @@ export default function ListingDetailHero({ listing }: { listing: Listing }) {
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-background-300 font-label"
           >
-            <Link to="/listings" className="hover:text-primary-400 transition-colors cursor-pointer">
+            <Link
+              to="/listings"
+              className="hover:text-primary-400 transition-colors cursor-pointer"
+            >
               Listings
             </Link>
             <span className="w-4 h-4 flex items-center justify-center">
@@ -71,7 +74,10 @@ export default function ListingDetailHero({ listing }: { listing: Listing }) {
                 key={spec}
                 className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-background-200 font-label"
               >
-                <i className="ri-checkbox-blank-circle-fill text-[6px] text-primary-400" aria-hidden="true" />
+                <i
+                  className="ri-checkbox-blank-circle-fill text-[6px] text-primary-400"
+                  aria-hidden="true"
+                />
                 {spec}
               </span>
             ))}
