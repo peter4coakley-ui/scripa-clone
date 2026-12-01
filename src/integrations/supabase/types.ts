@@ -10,11 +10,91 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-      [_ in never]: never
+      listings: {
+        Row: {
+          area: string
+          baths: number | null
+          beds: number | null
+          category: string
+          coming_soon: boolean | null
+          created_at: string
+          description: Json | null
+          detail_path: string | null
+          id: string
+          img: string | null
+          listing_agent: string | null
+          map_query: string | null
+          mls_number: string | null
+          office_name: string | null
+          price: number | null
+          price_label: string | null
+          slug: string | null
+          source: string | null
+          specs: Json | null
+          sqft: number | null
+          status: string | null
+          summary: string | null
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          area?: string
+          baths?: number | null
+          beds?: number | null
+          category?: string
+          coming_soon?: boolean | null
+          created_at?: string
+          description?: Json | null
+          detail_path?: string | null
+          id: string
+          img?: string | null
+          listing_agent?: string | null
+          map_query?: string | null
+          mls_number?: string | null
+          office_name?: string | null
+          price?: number | null
+          price_label?: string | null
+          slug?: string | null
+          source?: string | null
+          specs?: Json | null
+          sqft?: number | null
+          status?: string | null
+          summary?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          area?: string
+          baths?: number | null
+          beds?: number | null
+          category?: string
+          coming_soon?: boolean | null
+          created_at?: string
+          description?: Json | null
+          detail_path?: string | null
+          id?: string
+          img?: string | null
+          listing_agent?: string | null
+          map_query?: string | null
+          mls_number?: string | null
+          office_name?: string | null
+          price?: number | null
+          price_label?: string | null
+          slug?: string | null
+          source?: string | null
+          specs?: Json | null
+          sqft?: number | null
+          status?: string | null
+          summary?: string | null
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

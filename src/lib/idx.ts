@@ -205,7 +205,7 @@ function readVerification(
 }
 
 async function requestFeed(): Promise<IdxFeed> {
-  const localCustom = getCustomListings();
+  const localCustom = await getCustomListings();
   const localFeatured = localCustom.filter(
     (l) => l.category.toLowerCase() === "residential",
   );
