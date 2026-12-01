@@ -172,6 +172,22 @@ export default function Footer() {
       <div className="bg-background-200/60 border-t border-background-300">
         <div className="px-6 md:px-10 lg:px-14 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <Link
+              to="/admin/listings"
+              className="inline-flex items-center gap-1.5 text-foreground-600 hover:text-primary-500 transition-colors cursor-pointer"
+            >
+              <span className="w-4 h-4 flex items-center justify-center">
+                <i
+                  className="ri-settings-4-line text-[13px] text-primary-500"
+                  aria-hidden="true"
+                ></i>
+              </span>
+              Listing Manager
+            </Link>
+            <span
+              className="hidden sm:block w-px h-3 bg-background-400"
+              aria-hidden="true"
+            ></span>
             <a
               href="https://app.nocoos.com"
               target="_blank"

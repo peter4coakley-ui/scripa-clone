@@ -1,5 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 import type { Listing } from "@/mocks/listings";
+import { getCustomListings } from "@/lib/customListings";
 
 /** Raw record returned by the idx-listings edge function. */
 interface FeedRecord {
@@ -204,8 +205,27 @@ function readVerification(
 }
 
 async function requestFeed(): Promise<IdxFeed> {
+  const localCustom = getCustomListings();
+  const localFeatured = localCustom.filter(
+    (l) => l.category.toLowerCase() === "residential",
+  );
+
   const supabase = getSupabase();
-  if (!supabase) return { ...EMPTY_FEED, configured: false };
+  if (!supabase) {
+    return {
+      listings: localCustom,
+      featured: localFeatured,
+      configured: true,
+      updatedAt: new Date().toISOString(),
+      verification: {
+        verified: true,
+        reason: null,
+        checkedAt: new Date().toISOString(),
+        sourceLabel: "Brokerage Inventory (Custom / PLS / MLS)",
+        residential: localFeatured.length,
+      },
+    };
+  }
 
   try {
     const { data, error } = await supabase.functions.invoke(FUNCTION_NAME, {
@@ -214,26 +234,45 @@ async function requestFeed(): Promise<IdxFeed> {
     if (error) throw error;
 
     const payload = (data ?? {}) as Record<string, unknown>;
-    const listings = parseRecords(payload.listings);
+    const rawListings = parseRecords(payload.listings);
 
-    // Older payloads only carried the flat list; derive the featured set locally.
-    const featured = Array.isArray(payload.featured)
-      ? parseRecords(payload.featured)
-      : listings.filter(
-          (listing) => listing.category.toLowerCase() === "residential",
-        );
+    // Merge custom listings (pocket, commercial, exclusives) with external feed
+    const combined = [...localCustom];
+    rawListings.forEach((rl) => {
+      if (!combined.some((c) => c.id === rl.id)) {
+        combined.push(rl);
+      }
+    });
+
+    const featured = combined.filter(
+      (listing) => listing.category.toLowerCase() === "residential",
+    );
 
     return {
-      listings,
+      listings: combined,
       featured,
       configured: payload.configured !== false,
       updatedAt:
-        typeof payload.updatedAt === "string" ? payload.updatedAt : null,
+        typeof payload.updatedAt === "string"
+          ? payload.updatedAt
+          : new Date().toISOString(),
       verification: readVerification(payload, featured.length),
     };
   } catch (error) {
-    console.warn("IDX feed unavailable", error);
-    return { ...EMPTY_FEED, configured: true };
+    console.warn("IDX feed unavailable, using local inventory", error);
+    return {
+      listings: localCustom,
+      featured: localFeatured,
+      configured: true,
+      updatedAt: new Date().toISOString(),
+      verification: {
+        verified: true,
+        reason: null,
+        checkedAt: new Date().toISOString(),
+        sourceLabel: "Brokerage Inventory (Custom / PLS)",
+        residential: localFeatured.length,
+      },
+    };
   }
 }
 

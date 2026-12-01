@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import PageHero from "@/components/feature/PageHero";
 import ListingGrid from "@/components/feature/ListingGrid";
 import {
@@ -169,14 +169,23 @@ export default function ListingsPage() {
               </h2>
               <p className="mt-3 text-foreground-700">{blurb}</p>
             </div>
-            <a
-              href={CONTACT.phoneHref}
-              className="group inline-flex items-center gap-3 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-all"
-            >
-              <i className="ri-phone-fill text-primary-400" />
-              Ask about availability
-              <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/admin/listings"
+                className="group inline-flex items-center gap-2 rounded-full border border-background-300 bg-background-100 hover:bg-background-200 text-foreground-800 font-semibold text-xs px-4 py-3 whitespace-nowrap cursor-pointer transition-all"
+              >
+                <i className="ri-settings-4-line text-primary-500 text-sm" />
+                Manage Listings
+              </Link>
+              <a
+                href={CONTACT.phoneHref}
+                className="group inline-flex items-center gap-3 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-all"
+              >
+                <i className="ri-phone-fill text-primary-400" />
+                Ask about availability
+                <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
           </div>
 
           <div data-reveal className="flex flex-wrap items-center gap-2 mb-10">

@@ -22,6 +22,7 @@ import Neighborhoods from "../pages/neighborhoods/page";
 import StandardizedOperatingProcedure from "../pages/standardized-operating-procedure/page";
 import Videos from "../pages/videos/page";
 import Resources from "../pages/resources/page";
+import AdminListings from "../pages/admin/listings/page";
 
 const routes: RouteObject[] = [
   {
@@ -189,6 +190,14 @@ const routes: RouteObject[] = [
     element: (
       <Layout>
         <StandardizedOperatingProcedure />
+      </Layout>
+    ),
+  },
+  {
+    path: "/admin/listings",
+    element: (
+      <Layout>
+        <AdminListings />
       </Layout>
     ),
   },

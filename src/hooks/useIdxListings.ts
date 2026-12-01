@@ -57,8 +57,16 @@ export default function useIdxListings(): UseIdxListingsResult {
         if (!cancelled) setLoading(false);
       });
 
+    const handleCustomUpdate = () => {
+      clearIdxMemo();
+      setNonce((v) => v + 1);
+    };
+
+    window.addEventListener("scripa_listings_updated", handleCustomUpdate);
+
     return () => {
       cancelled = true;
+      window.removeEventListener("scripa_listings_updated", handleCustomUpdate);
     };
   }, [nonce]);
 
