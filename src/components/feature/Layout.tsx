@@ -6,6 +6,7 @@ import Cursor from "./Cursor";
 import RouteTransition from "./RouteTransition";
 import ScrollProgress from "./ScrollProgress";
 import CustomScrollbar from "./CustomScrollbar";
+import ChatWidget from "./ChatWidget";
 import { CONTACT } from "@/mocks/site";
 import { initSmoothScroll, scrollToTop } from "@/lib/smoothScroll";
 
@@ -67,6 +68,9 @@ export default function Layout({ children }: LayoutProps) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+
+      {/* Live chat widget */}
+      <ChatWidget />
 
       {/* Mobile sticky call bar */}
       <a
