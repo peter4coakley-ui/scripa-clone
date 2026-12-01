@@ -1,0 +1,88 @@
+export const SERVICES = [
+  {
+    slug: "commercial-services",
+    index: "01",
+    name: "Commercial Services",
+    tagline: "Investment Sales & Leasing",
+    desc: "Industrial, retail, and office deals handled end to end across Central New York.",
+    icon: "ri-building-2-line",
+    img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/31935110-97ae-42d4-be16-00058e7bfa60_compressed_500-N-Peterboro_.webp",
+    intro:
+      "From warehouses and flex space to retail and office, we handle the deals that keep Central New York businesses moving. One team runs the search, the numbers, and the negotiation.",
+    points: [
+      "Investment sales",
+      "Landlord and tenant representation",
+      "Industrial and warehouse leasing",
+      "Retail and office acquisition",
+      "Sale leaseback and repositioning",
+      "Site selection for expanding businesses",
+    ],
+    stat: "Commercial",
+    statLabel: "Investment sales and leasing",
+  },
+  {
+    slug: "residential-services",
+    index: "02",
+    name: "Residential Services",
+    tagline: "Sales & Leasing",
+    desc: "Buying or selling a home with a broker who knows every street.",
+    icon: "ri-home-4-line",
+    img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/f8c90f6b-9b65-48ca-a5ec-9fd2735e4ba9_compressed_IMG_7945.webp",
+    intro:
+      "Whether it is a first home, a move up, or a smart rental, we keep the process clear from the first showing to the closing table.",
+    points: [
+      "Buyer representation",
+      "Seller representation",
+      "Single family and multi family",
+      "Leasing and tenant placement",
+      "Pricing and market analysis",
+      "Negotiation through to closing",
+    ],
+    stat: "Residential",
+    statLabel: "Sales and leasing",
+  },
+  {
+    slug: "property-management",
+    index: "03",
+    name: "Property Management",
+    tagline: "Simple & Straightforward",
+    desc: "Tenants, maintenance, and paperwork looked after so you can step back.",
+    icon: "ri-key-2-line",
+    img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/3e025a8d-ae88-4110-beb4-a530eaabcd1d_compressed_image-3.webp",
+    intro:
+      "Owners should not have to field every call. We look after the building so you can look after the portfolio and the bigger picture.",
+    points: [
+      "Tenant screening and placement",
+      "Lease administration",
+      "Maintenance coordination",
+      "Rent collection",
+      "Vendor management",
+      "Owner reporting",
+    ],
+    stat: "Managed",
+    statLabel: "Owners, handled day to day",
+  },
+  {
+    slug: "development-advisory",
+    index: "04",
+    name: "Development & Advisory",
+    tagline: "Strategy and site sense",
+    desc: "Site selection, zoning questions, and plans for growing portfolios.",
+    icon: "ri-line-chart-line",
+    img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/9c0e8e47-361f-45b4-942b-bf0802252ee2_compressed_IMG_9474-1.webp",
+    intro:
+      "Good decisions start before the first dollar is spent. We help with the strategy behind the site, the numbers, and the timing.",
+    points: [
+      "Site selection and feasibility",
+      "Zoning and municipal questions",
+      "Highest and best use studies",
+      "Portfolio growth planning",
+      "Relocation strategy",
+      "Development partnerships",
+    ],
+    stat: "Advisory",
+    statLabel: "Strategy for growing portfolios",
+  },
+];
+
+export type ServiceItem = (typeof SERVICES)[number];

@@ -1,21 +1,86 @@
-// @leadconnector/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - tanstackStart, viteReact, tailwindcss, tsConfigPaths, nitro (build-only using cloudflare as a default target),
-//     componentTagger (dev-only, jsxSource fallback + tailwind config), @tanstack/devtools-vite source injection (data-tsd-source, dev-only),
-//     HMR gate/flush, dev-server bridge controls, server diagnostics, lightningcss, and sandbox detection
-//     (secure host allowlist, port/strictPort, watch ignores, and HMR overlay policy).
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@leadconnector/vite-tanstack-config";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { resolve } from "node:path";
+import AutoImport from "unplugin-auto-import/vite";
+// import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
+const base = process.env.BASE_PATH || "/";
+const isPreview = process.env.IS_PREVIEW ? true : false;
+//const proxyPlugins = isPreview ? [readdyJsxRuntimeProxyPlugin()] : [];
+// https://vite.dev/config/
 export default defineConfig({
-  // Browser errors stay in the trusted parent-frame console-log flow;
-  // do not expose the bridge collector on the public sandbox tunnel.
-  devServerBridge: { errorCollector: false },
-  // Do not set server.hmr.timeout — Vite 8 deprecated those websocket fields
-  // (use server.ws.*). Overlay/host/port are package-owned; default WS timeout is 30s.
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+  define: {
+    __BASE_PATH__: JSON.stringify(base),
+    __IS_PREVIEW__: JSON.stringify(isPreview),
+    __READDY_PROJECT_ID__: JSON.stringify(process.env.PROJECT_ID || ""),
+    __READDY_VERSION_ID__: JSON.stringify(process.env.VERSION_ID || ""),
+    __READDY_AI_DOMAIN__: JSON.stringify(process.env.READDY_AI_DOMAIN || ""),
+  },
+  plugins: [
+    // ...proxyPlugins,
+    react(),
+    AutoImport({
+      imports: [
+        {
+          react: [
+            ["default", "React"],
+            "useState",
+            "useEffect",
+            "useContext",
+            "useReducer",
+            "useCallback",
+            "useMemo",
+            "useRef",
+            "useImperativeHandle",
+            "useLayoutEffect",
+            "useDebugValue",
+            "useDeferredValue",
+            "useId",
+            "useInsertionEffect",
+            "useSyncExternalStore",
+            "useTransition",
+            "startTransition",
+            "lazy",
+            "memo",
+            "forwardRef",
+            "createContext",
+            "createElement",
+            "cloneElement",
+            "isValidElement",
+          ],
+        },
+        {
+          "react-router-dom": [
+            "useNavigate",
+            "useLocation",
+            "useParams",
+            "useSearchParams",
+            "Link",
+            "NavLink",
+            "Navigate",
+            "Outlet",
+          ],
+        },
+        // React i18n
+        {
+          "react-i18next": ["useTranslation", "Trans"],
+        },
+      ],
+      dts: true,
+    }),
+  ],
+  base,
+  build: {
+    sourcemap: true,
+    outDir: 'out',
+  },
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "./src"),
+    },
+  },
+  server: {
+    port: 3000,
+    host: "0.0.0.0",
   },
 });
