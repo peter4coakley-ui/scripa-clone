@@ -38,9 +38,7 @@ export function Link({ to, ...rest }: LinkProps) {
 /* --------------------------------------------------------------- NavLink */
 
 type NavLinkProps = LinkProps & {
-  className?:
-    | string
-    | ((state: { isActive: boolean }) => string);
+  className?: string | ((state: { isActive: boolean }) => string);
 };
 
 export function NavLink({ to, className, ...rest }: NavLinkProps) {

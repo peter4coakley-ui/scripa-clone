@@ -1,7 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
-import { TanStackRouter } from "@tanstack/router-plugin/vite";
 import AutoImport from "unplugin-auto-import/vite";
 
 const base = process.env.BASE_PATH || "/";
@@ -16,10 +15,6 @@ export default defineConfig({
     __READDY_AI_DOMAIN__: JSON.stringify(process.env.READDY_AI_DOMAIN || ""),
   },
   plugins: [
-    TanStackRouter({
-      target: "react",
-      autoCodeSplitting: true,
-    }),
     react(),
     AutoImport({
       imports: [
@@ -65,7 +60,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "./src"),
+      "@": resolve(import.meta.dirname, "./src"),
     },
   },
   server: {
