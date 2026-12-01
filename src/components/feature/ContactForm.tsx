@@ -7,10 +7,32 @@ import {
   TextInput,
 } from "@/components/base/Field";
 import { CONTACT_AGENT_OPTIONS } from "@/mocks/team";
+import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 export default function ContactForm() {
   const { status, errorMsg, submit } = useFormSubmit(
     "https://readdy.ai/api/form/dau5qlom252sfkho18rg",
+    (data) => {
+      const name = String(data.get("name") ?? "").trim();
+      const nameParts = name.split(/\s+/);
+      trackFormSubmission({
+        formId: "contact-form",
+        formName: "Contact Form",
+        standard: {
+          first_name: nameParts[0] ?? "",
+          last_name: nameParts.slice(1).join(" ") || name,
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          calendar_notes: String(data.get("message") ?? ""),
+        },
+        custom: {
+          [CUSTOM_FIELDS.preferredAgent]: {
+            value: String(data.get("preferred_agent") ?? ""),
+            label: "Preferred Agent",
+          },
+        },
+      });
+    },
   );
 
   return (

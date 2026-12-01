@@ -6,6 +6,7 @@ import {
   TextArea,
   TextInput,
 } from "@/components/base/Field";
+import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 interface ListingInfoRequestProps {
   propertyName: string;
@@ -18,6 +19,31 @@ export default function ListingInfoRequest({
 }: ListingInfoRequestProps) {
   const { status, errorMsg, submit } = useFormSubmit(
     "https://readdy.ai/api/form/dbvjbrdi2vh805afsc5g",
+    (data) => {
+      const name = String(data.get("name") ?? "").trim();
+      const nameParts = name.split(/\s+/);
+      trackFormSubmission({
+        formId: "listing-inquiry",
+        formName: "Listing Info Request",
+        standard: {
+          first_name: nameParts[0] ?? "",
+          last_name: nameParts.slice(1).join(" ") || name,
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          calendar_notes: String(data.get("message") ?? ""),
+        },
+        custom: {
+          [CUSTOM_FIELDS.property]: {
+            value: String(data.get("property") ?? ""),
+            label: "Property",
+          },
+          [CUSTOM_FIELDS.interest]: {
+            value: String(data.get("interest") ?? ""),
+            label: "Interest",
+          },
+        },
+      });
+    },
   );
 
   return (

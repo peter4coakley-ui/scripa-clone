@@ -10,8 +10,12 @@ interface ParsedResponse {
 /**
  * Shared submission handler for the built-in Form capability.
  * Handles honeypot, urlencoded payload, response parsing, and status.
+ * Optionally fires a CRM tracking event on successful submission.
  */
-export default function useFormSubmit(endpoint: string) {
+export default function useFormSubmit(
+  endpoint: string,
+  onTrack?: (formData: FormData) => void,
+) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -53,6 +57,13 @@ export default function useFormSubmit(endpoint: string) {
 
       if (response.ok && parsed?.code === "OK") {
         setStatus("success");
+        if (onTrack) {
+          try {
+            onTrack(new FormData(form));
+          } catch {
+            /* tracking is fire-and-forget */
+          }
+        }
         form.reset();
       } else {
         setStatus("error");

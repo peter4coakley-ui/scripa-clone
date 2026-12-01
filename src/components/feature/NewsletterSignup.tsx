@@ -1,6 +1,7 @@
 import { FormEvent, useRef, useState } from "react";
 import useFormSubmit from "@/hooks/useFormSubmit";
 import { Honeypot } from "@/components/base/Field";
+import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 const CONSENT_STATEMENT =
   "I agree to receive marketing emails, market updates and listing alerts from The Scripa Group. I understand I can unsubscribe at any time.";
@@ -8,6 +9,29 @@ const CONSENT_STATEMENT =
 export default function NewsletterSignup() {
   const { status, errorMsg, submit } = useFormSubmit(
     "https://readdy.ai/api/form/davj4dmoc082o2i1k0r0",
+    (data) => {
+      trackFormSubmission({
+        formId: "newsletter-signup",
+        formName: "Newsletter Signup",
+        standard: {
+          email: String(data.get("email") ?? ""),
+        },
+        custom: {
+          [CUSTOM_FIELDS.consentTimestamp]: {
+            value: String(data.get("consent_timestamp") ?? ""),
+            label: "Consent Timestamp",
+          },
+          [CUSTOM_FIELDS.consentStatement]: {
+            value: String(data.get("consent_statement") ?? ""),
+            label: "Consent Statement",
+          },
+          [CUSTOM_FIELDS.marketingConsent]: {
+            value: data.get("marketing_consent") ? "yes" : "",
+            label: "Marketing Consent",
+          },
+        },
+      });
+    },
   );
   const [consented, setConsented] = useState(false);
   const [showConsentError, setShowConsentError] = useState(false);

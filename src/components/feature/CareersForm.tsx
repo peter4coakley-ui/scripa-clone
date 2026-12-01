@@ -7,6 +7,7 @@ import {
   TextArea,
   TextInput,
 } from "@/components/base/Field";
+import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 const INTERESTS = [
   "Commercial Services",
@@ -20,6 +21,31 @@ const INTERESTS = [
 export default function CareersForm() {
   const { status, errorMsg, submit } = useFormSubmit(
     "https://readdy.ai/api/form/dau5qlom252sfkho18r0",
+    (data) => {
+      const name = String(data.get("name") ?? "").trim();
+      const nameParts = name.split(/\s+/);
+      trackFormSubmission({
+        formId: "careers-form",
+        formName: "Careers Enquiry Form",
+        standard: {
+          first_name: nameParts[0] ?? "",
+          last_name: nameParts.slice(1).join(" ") || name,
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          calendar_notes: String(data.get("additional_info") ?? ""),
+        },
+        custom: {
+          [CUSTOM_FIELDS.interestedIn]: {
+            value: String(data.get("interested_in") ?? ""),
+            label: "Interested In",
+          },
+          [CUSTOM_FIELDS.additionalInfo]: {
+            value: String(data.get("additional_info") ?? ""),
+            label: "Additional Info",
+          },
+        },
+      });
+    },
   );
   const [tooLong, setTooLong] = useState(false);
 
