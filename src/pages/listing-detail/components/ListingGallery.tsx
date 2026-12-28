@@ -6,11 +6,7 @@ interface ListingGalleryProps {
   area: string;
 }
 
-export default function ListingGallery({
-  photos,
-  name,
-  area,
-}: ListingGalleryProps) {
+export default function ListingGallery({ photos, name, area }: ListingGalleryProps) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
@@ -18,23 +14,18 @@ export default function ListingGallery({
   const gallery = photos.slice(1);
   const total = gallery.length;
 
-  const show = useCallback(
-    (next: number) => {
-      if (total === 0) return;
-      setIndex(((next % total) + total) % total);
-    },
-    [total],
-  );
+  const show = useCallback((next: number) => {
+    if (total === 0) return;
+    setIndex(((next % total) + total) % total);
+  }, [total]);
 
   useEffect(() => {
     if (!open) return undefined;
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
-      if (event.key === "ArrowRight")
-        setIndex((current) => (current + 1) % total);
-      if (event.key === "ArrowLeft")
-        setIndex((current) => (current - 1 + total) % total);
+      if (event.key === "ArrowRight") setIndex((current) => (current + 1) % total);
+      if (event.key === "ArrowLeft") setIndex((current) => (current - 1 + total) % total);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -135,9 +126,7 @@ export default function ListingGallery({
         >
           <div className="flex items-center justify-between gap-4 px-4 md:px-8 py-4 text-background-50">
             <div className="min-w-0">
-              <p className="font-heading font-bold text-sm md:text-base truncate">
-                {name}
-              </p>
+              <p className="font-heading font-bold text-sm md:text-base truncate">{name}</p>
               <p className="text-[11px] uppercase tracking-[0.22em] text-background-400 font-label">
                 {index + 1} / {total}
               </p>
@@ -174,15 +163,12 @@ export default function ListingGallery({
               aria-label="Next photo"
               className="absolute right-2 md:right-6 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-background-50/10 hover:bg-primary-500 text-background-50 transition-colors cursor-pointer"
             >
-              <i
-                className="ri-arrow-right-s-line text-2xl"
-                aria-hidden="true"
-              />
+              <i className="ri-arrow-right-s-line text-2xl" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="px-4 md:px-8 py-4 overflow-x-auto">
-            <div className="flex items-center gap-2 justify-start md:justify-center">
+          <div className="overflow-x-auto hide-scrollbar px-4 py-4 md:px-8">
+            <div className="flex snap-x items-center justify-start gap-2 md:justify-center">
               {gallery.map((photo, position) => (
                 <button
                   key={photo}

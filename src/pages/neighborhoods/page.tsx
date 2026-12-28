@@ -38,8 +38,8 @@ export default function NeighborhoodsPage() {
               Where we work
             </h2>
             <p className="mt-4 text-foreground-700 leading-relaxed">
-              Tap an area to recenter the map. Every market has its own rhythm.
-              Call us for the block by block detail.
+              Tap an area to recenter the map. Every market has its own rhythm. Call us for
+              the block by block detail.
             </p>
           </div>
 
@@ -57,23 +57,15 @@ export default function NeighborhoodsPage() {
                 <span className="w-11 h-11 rounded-2xl bg-primary-500 text-background-50 flex items-center justify-center">
                   <i className="ri-map-pin-2-line text-lg" />
                 </span>
-                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">
-                  {a.name}
-                </h3>
-                <p className="mt-2 text-sm text-foreground-600 leading-relaxed">
-                  {a.note}
-                </p>
+                <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950">{a.name}</h3>
+                <p className="mt-2 text-sm text-foreground-600 leading-relaxed">{a.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <CTABand
-        variant="red"
-        eyebrow="Local insight"
-        title="Ask us about a specific street."
-      />
+      <CTABand variant="red" eyebrow="Local insight" title="Ask us about a specific street." />
     </div>
   );
 }

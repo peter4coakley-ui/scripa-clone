@@ -8,13 +8,7 @@ interface ResourceCardProps {
   index: number;
 }
 
-export default function ResourceCard({
-  label,
-  to,
-  icon,
-  description,
-  index,
-}: ResourceCardProps) {
+export default function ResourceCard({ label, to, icon, description, index }: ResourceCardProps) {
   return (
     <Link
       to={to}
@@ -29,9 +23,7 @@ export default function ResourceCard({
       <h3 className="mt-6 font-heading font-bold text-xl md:text-2xl text-foreground-950 tracking-[-0.02em]">
         {label}
       </h3>
-      <p className="mt-3 text-sm text-foreground-600 leading-relaxed flex-1">
-        {description}
-      </p>
+      <p className="mt-3 text-sm text-foreground-600 leading-relaxed flex-1">{description}</p>
       <span className="mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] font-label text-foreground-500 group-hover:text-primary-500 transition-colors">
         Open
         <i className="ri-arrow-right-line group-hover:translate-x-1 transition-transform" />

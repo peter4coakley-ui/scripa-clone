@@ -19,16 +19,13 @@ export default function ListingDetailHero({ listing }: { listing: Listing }) {
         <div className="absolute inset-0 bg-gradient-to-b from-foreground-950/80 via-foreground-950/55 to-foreground-950" />
       </div>
 
-      <div className="relative z-10 w-full px-6 md:px-10 lg:px-14 pt-32 md:pt-40 pb-14 md:pb-20">
+      <div className="relative z-10 w-full px-6 pt-28 pb-12 sm:pt-32 md:px-10 md:pb-20 md:pt-40 lg:px-14">
         <div className="max-w-4xl">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-background-300 font-label"
           >
-            <Link
-              to="/listings"
-              className="hover:text-primary-400 transition-colors cursor-pointer"
-            >
+            <Link to="/listings" className="hover:text-primary-400 transition-colors cursor-pointer">
               Listings
             </Link>
             <span className="w-4 h-4 flex items-center justify-center">
@@ -51,7 +48,7 @@ export default function ListingDetailHero({ listing }: { listing: Listing }) {
             ))}
           </div>
 
-          <h1 className="mt-6 font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.035em] leading-[0.98]">
+          <h1 className="mt-5 font-heading font-extrabold text-[2.1rem] tracking-[-0.035em] leading-[0.98] sm:mt-6 sm:text-6xl lg:text-7xl">
             {name}
           </h1>
 
@@ -74,10 +71,7 @@ export default function ListingDetailHero({ listing }: { listing: Listing }) {
                 key={spec}
                 className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-background-200 font-label"
               >
-                <i
-                  className="ri-checkbox-blank-circle-fill text-[6px] text-primary-400"
-                  aria-hidden="true"
-                />
+                <i className="ri-checkbox-blank-circle-fill text-[6px] text-primary-400" aria-hidden="true" />
                 {spec}
               </span>
             ))}

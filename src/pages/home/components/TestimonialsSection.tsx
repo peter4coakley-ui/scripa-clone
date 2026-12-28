@@ -8,29 +8,18 @@ export default function TestimonialsSection() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    gsap.fromTo(
-      ".rev-body",
-      { y: 22, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
-    );
+    gsap.fromTo(".rev-body", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" });
   }, [index]);
 
   const item = TESTIMONIALS[index];
 
   return (
-    <section
-      id="reviews"
-      ref={ref}
-      className="bg-foreground-950 text-background-50 py-20 md:py-28 relative overflow-hidden"
-    >
+    <section id="reviews" ref={ref} className="bg-foreground-950 text-background-50 py-20 md:py-28 relative overflow-hidden">
       <div className="absolute inset-0 grain-overlay opacity-25 pointer-events-none" />
       <div className="relative z-10 px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4">
-            <div
-              data-reveal
-              className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-background-300 font-label mb-5"
-            >
+            <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-background-300 font-label mb-5">
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               Client reviews
             </div>
@@ -45,11 +34,7 @@ export default function TestimonialsSection() {
 
             <div data-reveal className="mt-9 flex items-center gap-3">
               <button
-                onClick={() =>
-                  setIndex(
-                    (index - 1 + TESTIMONIALS.length) % TESTIMONIALS.length,
-                  )
-                }
+                onClick={() => setIndex((index - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
                 className="w-12 h-12 rounded-full border border-background-50/25 hover:bg-background-50 hover:text-foreground-950 flex items-center justify-center cursor-pointer transition-all"
                 aria-label="Previous review"
               >
@@ -63,8 +48,7 @@ export default function TestimonialsSection() {
                 <i className="ri-arrow-right-line text-lg" />
               </button>
               <div className="ml-3 text-sm text-background-300 font-label">
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(TESTIMONIALS.length).padStart(2, "0")}
+                {String(index + 1).padStart(2, "0")} / {String(TESTIMONIALS.length).padStart(2, "0")}
               </div>
             </div>
 
@@ -94,9 +78,7 @@ export default function TestimonialsSection() {
               </p>
               <div className="mt-9 pt-6 border-t border-background-50/15 flex items-center justify-between gap-4">
                 <div>
-                  <div className="font-heading font-bold text-lg">
-                    {item.name}
-                  </div>
+                  <div className="font-heading font-bold text-lg">{item.name}</div>
                   <div className="text-sm text-background-300">{item.role}</div>
                 </div>
                 <div className="flex items-center gap-1 text-primary-500 shrink-0">

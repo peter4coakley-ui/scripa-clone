@@ -1,39 +1,9 @@
 import useFormSubmit from "@/hooks/useFormSubmit";
-import {
-  FieldLabel,
-  Honeypot,
-  SelectInput,
-  TextArea,
-  TextInput,
-} from "@/components/base/Field";
+import { FieldLabel, Honeypot, SelectInput, TextArea, TextInput } from "@/components/base/Field";
 import { CONTACT_AGENT_OPTIONS } from "@/mocks/team";
-import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 export default function ContactForm() {
-  const { status, errorMsg, submit } = useFormSubmit(
-    "https://readdy.ai/api/form/dau5qlom252sfkho18rg",
-    (data) => {
-      const name = String(data.get("name") ?? "").trim();
-      const nameParts = name.split(/\s+/);
-      trackFormSubmission({
-        formId: "contact-form",
-        formName: "Contact Form",
-        standard: {
-          first_name: nameParts[0] ?? "",
-          last_name: nameParts.slice(1).join(" ") || name,
-          email: String(data.get("email") ?? ""),
-          phone: String(data.get("phone") ?? ""),
-          calendar_notes: String(data.get("message") ?? ""),
-        },
-        custom: {
-          [CUSTOM_FIELDS.preferredAgent]: {
-            value: String(data.get("preferred_agent") ?? ""),
-            label: "Preferred Agent",
-          },
-        },
-      });
-    },
-  );
+  const { status, errorMsg, submit } = useFormSubmit("https://readdy.ai/api/form/dau5qlom252sfkho18rg");
 
   return (
     <form
@@ -47,44 +17,20 @@ export default function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <FieldLabel htmlFor="contact-name">Name</FieldLabel>
-          <TextInput
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            placeholder="Your name"
-          />
+          <TextInput id="contact-name" name="name" type="text" required placeholder="Your name" />
         </div>
         <div>
           <FieldLabel htmlFor="contact-email">Email</FieldLabel>
-          <TextInput
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            placeholder="you@email.com"
-          />
+          <TextInput id="contact-email" name="email" type="email" required placeholder="you@email.com" />
         </div>
         <div className="sm:col-span-2">
           <FieldLabel htmlFor="contact-phone">Phone</FieldLabel>
-          <TextInput
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            required
-            placeholder="(315) 000-0000"
-          />
+          <TextInput id="contact-phone" name="phone" type="tel" required placeholder="(315) 000-0000" />
         </div>
         <div className="sm:col-span-2 min-w-0">
           <FieldLabel htmlFor="contact-agent">Preferred agent</FieldLabel>
-          <SelectInput
-            id="contact-agent"
-            name="preferred_agent"
-            defaultValue="No preference"
-          >
-            <option value="No preference">
-              No preference (first available)
-            </option>
+          <SelectInput id="contact-agent" name="preferred_agent" defaultValue="No preference">
+            <option value="No preference">No preference (first available)</option>
             {CONTACT_AGENT_OPTIONS.map((agent) => (
               <option key={agent} value={agent}>
                 {agent}

@@ -11,6 +11,4 @@ export const DEFAULT_FILTERS: PropertyFilters = {
 };
 
 export const isFiltered = (filters: PropertyFilters) =>
-  filters.keyword.trim() !== "" ||
-  filters.type !== "all" ||
-  filters.location !== "all";
+  filters.keyword.trim() !== "" || filters.type !== "all" || filters.location !== "all";

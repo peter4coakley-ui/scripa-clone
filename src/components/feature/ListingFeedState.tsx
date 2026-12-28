@@ -1,4 +1,5 @@
-import { CONTACT, MLS_SHOWCASE_URL } from "@/mocks/site";
+import { CONTACT } from "@/mocks/site";
+import { IDX_MLS_SEARCH_URL } from "@/lib/idxSearch";
 
 interface ListingFeedFallbackProps {
   variant?: "light" | "dark";
@@ -75,9 +76,7 @@ export function ListingFeedFallback({
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href={MLS_SHOWCASE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={IDX_MLS_SEARCH_URL}
             className="group inline-flex items-center gap-3 rounded-full bg-primary-500 hover:bg-primary-600 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-all"
           >
             Search the full MLS
@@ -129,10 +128,7 @@ export function ListingFeedSkeleton({
   const dark = variant === "dark";
 
   return (
-    <div
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-      aria-hidden="true"
-    >
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
@@ -142,35 +138,11 @@ export function ListingFeedSkeleton({
               : "rounded-[28px] overflow-hidden border border-background-200 bg-background-50 animate-pulse"
           }
         >
-          <div
-            className={
-              dark
-                ? "aspect-[4/3] w-full bg-background-50/10"
-                : "aspect-[4/3] w-full bg-background-200"
-            }
-          />
+          <div className={dark ? "aspect-[4/3] w-full bg-background-50/10" : "aspect-[4/3] w-full bg-background-200"} />
           <div className="p-6 space-y-3">
-            <div
-              className={
-                dark
-                  ? "h-4 w-3/4 rounded bg-background-50/10"
-                  : "h-4 w-3/4 rounded bg-background-200"
-              }
-            />
-            <div
-              className={
-                dark
-                  ? "h-3 w-1/2 rounded bg-background-50/10"
-                  : "h-3 w-1/2 rounded bg-background-200"
-              }
-            />
-            <div
-              className={
-                dark
-                  ? "h-3 w-2/3 rounded bg-background-50/10"
-                  : "h-3 w-2/3 rounded bg-background-200"
-              }
-            />
+            <div className={dark ? "h-4 w-3/4 rounded bg-background-50/10" : "h-4 w-3/4 rounded bg-background-200"} />
+            <div className={dark ? "h-3 w-1/2 rounded bg-background-50/10" : "h-3 w-1/2 rounded bg-background-200"} />
+            <div className={dark ? "h-3 w-2/3 rounded bg-background-50/10" : "h-3 w-2/3 rounded bg-background-200"} />
           </div>
         </div>
       ))}

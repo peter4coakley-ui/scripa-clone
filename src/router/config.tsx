@@ -3,6 +3,7 @@ import NotFound from "../pages/NotFound";
 import Layout from "@/components/feature/Layout";
 import Home from "../pages/home/page";
 import CommercialServices from "../pages/commercial-services/page";
+import IndustrialWarehouse from "../pages/industrial-warehouse-space-central-new-york/page";
 import ResidentialServices from "../pages/residential-services/page";
 import PropertyManagement from "../pages/property-management/page";
 import DevelopmentAdvisory from "../pages/development-advisory/page";
@@ -15,14 +16,19 @@ import About from "../pages/about/page";
 import Careers from "../pages/careers/page";
 import Contact from "../pages/contact/page";
 import News from "../pages/news/page";
+import SellingCommercialProperty from "../pages/news/selling-commercial-property-central-new-york/page";
+import PropertyManagementArticle from "../pages/news/property-management-central-new-york/page";
+import BuyingCommercialLand from "../pages/news/buying-commercial-land-central-new-york/page";
 import Relocation from "../pages/relocation/page";
 import BuyerGuide from "../pages/buyer-guide/page";
 import SellerGuide from "../pages/seller-guide/page";
 import Neighborhoods from "../pages/neighborhoods/page";
 import StandardizedOperatingProcedure from "../pages/standardized-operating-procedure/page";
+import FairHousing from "../pages/fair-housing/page";
+import Privacy from "../pages/privacy/page";
+import Accessibility from "../pages/accessibility/page";
 import Videos from "../pages/videos/page";
 import Resources from "../pages/resources/page";
-import AdminListings from "../pages/admin/listings/page";
 
 const routes: RouteObject[] = [
   {
@@ -38,6 +44,14 @@ const routes: RouteObject[] = [
     element: (
       <Layout>
         <CommercialServices />
+      </Layout>
+    ),
+  },
+  {
+    path: "/industrial-warehouse-space-central-new-york",
+    element: (
+      <Layout>
+        <IndustrialWarehouse />
       </Layout>
     ),
   },
@@ -154,6 +168,30 @@ const routes: RouteObject[] = [
     ),
   },
   {
+    path: "/news/selling-commercial-property-central-new-york",
+    element: (
+      <Layout>
+        <SellingCommercialProperty />
+      </Layout>
+    ),
+  },
+  {
+    path: "/news/property-management-central-new-york",
+    element: (
+      <Layout>
+        <PropertyManagementArticle />
+      </Layout>
+    ),
+  },
+  {
+    path: "/news/buying-commercial-land-central-new-york",
+    element: (
+      <Layout>
+        <BuyingCommercialLand />
+      </Layout>
+    ),
+  },
+  {
     path: "/relocation",
     element: (
       <Layout>
@@ -194,10 +232,26 @@ const routes: RouteObject[] = [
     ),
   },
   {
-    path: "/admin/listings",
+    path: "/fair-housing",
     element: (
       <Layout>
-        <AdminListings />
+        <FairHousing />
+      </Layout>
+    ),
+  },
+  {
+    path: "/privacy",
+    element: (
+      <Layout>
+        <Privacy />
+      </Layout>
+    ),
+  },
+  {
+    path: "/accessibility",
+    element: (
+      <Layout>
+        <Accessibility />
       </Layout>
     ),
   },

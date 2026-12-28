@@ -1,0 +1,1912 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IDX Listings | The Scripa Group</title>
+    <meta
+      name="description"
+      content="IDX Broker listing wrapper for The Scripa Group, a commercial and residential real estate brokerage in Brewerton, New York."
+    />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://static.readdy.ai/image/633ccc535a6901131efc564705fde891/07c26b8243d68b8b0b27c3c27922b589.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css"
+    />
+
+    <style>
+      :root {
+        --background-50: #ffffff;
+        --background-100: #f8f8f8;
+        --background-200: #efefef;
+        --background-300: #e2e2e2;
+        --background-400: #c6c6c6;
+
+        --primary-100: #fde9e9;
+        --primary-400: #f26a6b;
+        --primary-500: #ed2224;
+        --primary-600: #d41a1c;
+        --primary-900: #7a1113;
+
+        --foreground-400: #8f8f8f;
+        --foreground-500: #6e6e6e;
+        --foreground-600: #555555;
+        --foreground-700: #414141;
+        --foreground-800: #2f2f2f;
+        --foreground-900: #1f1f1f;
+        --foreground-950: #161616;
+
+        --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        --font-body: "Inter", system-ui, -apple-system, sans-serif;
+        --font-label: "Inter", system-ui, -apple-system, sans-serif;
+
+        --shell-x: 1.5rem;
+        --header-offset: 5.5rem;
+      }
+
+      @media (min-width: 768px) {
+        :root {
+          --shell-x: 2.5rem;
+          --header-offset: 6.5rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        :root {
+          --shell-x: 3.5rem;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-50);
+        color: var(--foreground-950);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        overflow-x: hidden;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .sg-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Anti-spam honeypot, hidden without obvious utility classes */
+      .sg-form-aux {
+        position: absolute;
+        left: -9999px;
+        top: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--primary-500);
+        outline-offset: 2px;
+      }
+
+      /* ---- Header ---- */
+      .sg-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+      }
+
+      .sg-header__inner {
+        display: flex;
+        justify-content: center;
+        padding: 1rem 0.75rem 0;
+      }
+
+      @media (min-width: 640px) {
+        .sg-header__inner {
+          padding: 1rem 1.25rem 0;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .sg-header__inner {
+          padding: 1.5rem 2rem 0;
+        }
+      }
+
+      .sg-pill {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 1280px;
+        padding: 0.625rem 0.75rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.72);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+          0 0 0 1px rgba(22, 22, 22, 0.05);
+        transition:
+          max-width 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          padding 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          gap 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @media (min-width: 640px) {
+        .sg-pill {
+          padding: 0.625rem 1rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .sg-pill.is-condensed {
+          width: auto;
+          gap: 0.25rem;
+          padding: 0.5rem;
+        }
+      }
+
+      .sg-logo {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        padding: 0.25rem 0.75rem 0.25rem 0.375rem;
+        border-radius: 9999px;
+      }
+
+      .sg-logo img {
+        height: 1.75rem;
+        width: auto;
+        object-fit: contain;
+        user-select: none;
+      }
+
+      .sg-divider {
+        display: none;
+        width: 1px;
+        height: 1.5rem;
+        margin: 0 0.25rem;
+        background: rgba(22, 22, 22, 0.1);
+        flex: 0 0 auto;
+        transition: opacity 0.4s ease;
+      }
+
+      @media (min-width: 768px) {
+        .sg-divider {
+          display: block;
+        }
+      }
+
+      .sg-pill.is-condensed .sg-divider {
+        opacity: 0;
+      }
+
+      .sg-nav {
+        display: none;
+        align-items: center;
+        flex: 0 0 auto;
+      }
+
+      @media (min-width: 768px) {
+        .sg-nav {
+          display: flex;
+        }
+      }
+
+      .sg-nav__item {
+        position: relative;
+      }
+
+      .sg-nav__link {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 0.875rem;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: var(--foreground-700);
+        transition: color 0.2s ease;
+      }
+
+      .sg-nav__link:hover,
+      .sg-nav__link.is-active {
+        color: var(--foreground-950);
+      }
+
+      .sg-nav__link i {
+        font-size: 14px;
+        transition: transform 0.25s ease;
+      }
+
+      .sg-nav__item:hover > .sg-nav__link i,
+      .sg-nav__item:focus-within > .sg-nav__link i {
+        transform: rotate(180deg);
+      }
+
+      .sg-dropdown {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        padding-top: 0.75rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s ease,
+          visibility 0.22s ease;
+        z-index: 60;
+      }
+
+      .sg-nav__item:hover .sg-dropdown,
+      .sg-nav__item:focus-within .sg-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .sg-dropdown__panel {
+        display: flex;
+        flex-direction: column;
+        width: 16rem;
+        padding: 0.5rem;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.92);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+          0 0 0 1px rgba(22, 22, 22, 0.06),
+          0 24px 60px -20px rgba(22, 22, 22, 0.28);
+      }
+
+      .sg-dropdown__panel.is-wide {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.25rem;
+        width: 23.75rem;
+      }
+
+      .sg-dropdown__link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--foreground-700);
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .sg-dropdown__link:hover {
+        background: rgba(22, 22, 22, 0.05);
+        color: var(--foreground-950);
+      }
+
+      .sg-dropdown__link i {
+        color: var(--foreground-400);
+      }
+
+      .sg-status {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        flex: 0 0 auto;
+        transition: opacity 0.5s ease;
+      }
+
+      @media (min-width: 1024px) {
+        .sg-status {
+          display: flex;
+        }
+      }
+
+      .sg-pill.is-condensed .sg-status {
+        display: none;
+        opacity: 0;
+      }
+
+      .sg-status__dot {
+        position: relative;
+        display: flex;
+        width: 0.5rem;
+        height: 0.5rem;
+      }
+
+      .sg-status__dot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        background: var(--primary-500);
+        opacity: 0.7;
+        animation: sg-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .sg-status__dot::after {
+        content: "";
+        position: relative;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: var(--primary-500);
+      }
+
+      @keyframes sg-ping {
+        0% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        75%,
+        100% {
+          transform: scale(2.2);
+          opacity: 0;
+        }
+      }
+
+      .sg-status__label {
+        font-family: var(--font-label);
+        font-size: 10px;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--foreground-600);
+      }
+
+      .sg-call {
+        display: none;
+        position: relative;
+        overflow: hidden;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        background: var(--foreground-950);
+        color: var(--background-50);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+      }
+
+      @media (min-width: 640px) {
+        .sg-call {
+          display: inline-flex;
+        }
+      }
+
+      .sg-call:hover {
+        background: var(--foreground-800);
+      }
+
+      .sg-call i {
+        font-size: 14px;
+      }
+
+      .sg-call::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          105deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.3) 50%,
+          transparent 70%
+        );
+        transform: translateX(-120%) skewX(-20deg);
+        pointer-events: none;
+      }
+
+      .sg-call:hover::before {
+        animation: sg-shine 1.2s ease-out forwards;
+      }
+
+      @keyframes sg-shine {
+        0% {
+          transform: translateX(-120%) skewX(-20deg);
+        }
+        100% {
+          transform: translateX(220%) skewX(-20deg);
+        }
+      }
+
+      .sg-burger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin-left: auto;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 9999px;
+        cursor: pointer;
+        color: var(--foreground-950);
+      }
+
+      @media (min-width: 768px) {
+        .sg-burger {
+          display: none;
+        }
+      }
+
+      .sg-burger:hover {
+        background: rgba(22, 22, 22, 0.05);
+      }
+
+      .sg-burger i {
+        font-size: 18px;
+      }
+
+      /* ---- Mobile drawer ---- */
+      .sg-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: none;
+      }
+
+      .sg-drawer.is-open {
+        display: block;
+      }
+
+      @media (min-width: 768px) {
+        .sg-drawer.is-open {
+          display: none;
+        }
+      }
+
+      .sg-drawer__scrim {
+        position: absolute;
+        inset: 0;
+        background: rgba(22, 22, 22, 0.5);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
+
+      .sg-drawer__panel {
+        position: absolute;
+        top: 74px;
+        left: 0.75rem;
+        right: 0.75rem;
+        max-height: calc(100svh - 100px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 1rem 1rem 1.5rem;
+        border-radius: 1.5rem;
+        background: rgba(255, 255, 255, 0.94);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+          0 0 0 1px rgba(22, 22, 22, 0.05),
+          0 30px 70px -25px rgba(22, 22, 22, 0.4);
+      }
+
+      .sg-drawer__link,
+      .sg-drawer__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.875rem 1.25rem;
+        border-radius: 9999px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--foreground-800);
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .sg-drawer__link:hover,
+      .sg-drawer__toggle:hover {
+        background: rgba(22, 22, 22, 0.05);
+      }
+
+      .sg-drawer__link i {
+        color: var(--foreground-400);
+      }
+
+      .sg-drawer__toggle i {
+        transition: transform 0.25s ease;
+      }
+
+      .sg-drawer__toggle[aria-expanded="true"] i {
+        transform: rotate(180deg);
+      }
+
+      .sg-drawer__sub {
+        display: none;
+        flex-direction: column;
+        padding-left: 1rem;
+      }
+
+      .sg-drawer__sub.is-open {
+        display: flex;
+      }
+
+      .sg-drawer__sublink {
+        display: block;
+        padding: 0.75rem 1.25rem;
+        border-radius: 9999px;
+        font-size: 14px;
+        color: var(--foreground-600);
+      }
+
+      .sg-drawer__sublink:hover {
+        background: rgba(22, 22, 22, 0.05);
+      }
+
+      .sg-drawer__call {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        padding: 0.875rem 1.25rem;
+        border-radius: 9999px;
+        background: var(--primary-500);
+        color: var(--background-50);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .sg-drawer__call:hover {
+        background: var(--primary-600);
+      }
+
+      /* ---- IDX injection area ---- */
+      .sg-main {
+        min-height: 70vh;
+        padding-top: calc(var(--header-offset) + 1rem);
+        padding-bottom: 2rem;
+        background: var(--background-50);
+      }
+
+      #idxStart,
+      #idxStop {
+        display: block;
+      }
+
+      /* ---- Footer ---- */
+      .sg-footer {
+        background: var(--background-100);
+        color: var(--foreground-950);
+        border-top: 1px solid var(--background-300);
+      }
+
+      .sg-news {
+        border-bottom: 1px solid var(--background-300);
+      }
+
+      .sg-news__inner {
+        padding: 3rem var(--shell-x);
+      }
+
+      @media (min-width: 768px) {
+        .sg-news__inner {
+          padding: 3.5rem var(--shell-x);
+        }
+      }
+
+      .sg-news__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .sg-news__grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 3rem;
+          align-items: start;
+        }
+      }
+
+      .sg-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 1rem;
+        font-family: var(--font-label);
+        font-size: 11px;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--foreground-500);
+      }
+
+      .sg-eyebrow::before {
+        content: "";
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 9999px;
+        background: var(--primary-500);
+        flex: 0 0 auto;
+      }
+
+      .sg-news__title {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-weight: 800;
+        font-size: 1.5rem;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--foreground-950);
+      }
+
+      @media (min-width: 768px) {
+        .sg-news__title {
+          font-size: 1.875rem;
+        }
+      }
+
+      .sg-news__copy {
+        margin: 0.75rem 0 0;
+        max-width: 28rem;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--foreground-700);
+      }
+
+      .sg-news__row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .sg-news__row {
+          flex-direction: row;
+        }
+      }
+
+      .sg-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border-radius: 9999px;
+        background: var(--background-50);
+        border: 1px solid var(--background-300);
+        font-family: var(--font-body);
+        font-size: 16px;
+        color: var(--foreground-950);
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      @media (min-width: 640px) {
+        .sg-input {
+          font-size: 14px;
+        }
+      }
+
+      .sg-input::placeholder {
+        color: var(--foreground-400);
+      }
+
+      .sg-input:focus {
+        border-color: var(--primary-500);
+        box-shadow: 0 0 0 3px rgba(237, 34, 36, 0.2);
+      }
+
+      .sg-news__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 1rem 1.75rem;
+        border-radius: 9999px;
+        background: var(--primary-500);
+        color: var(--background-50);
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.2s ease, opacity 0.2s ease;
+      }
+
+      @media (min-width: 640px) {
+        .sg-news__btn {
+          width: auto;
+        }
+      }
+
+      .sg-news__btn:hover {
+        background: var(--primary-600);
+      }
+
+      .sg-news__btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .sg-news__btn i {
+        transition: transform 0.2s ease;
+      }
+
+      .sg-news__btn:hover i {
+        transform: translateX(4px);
+      }
+
+      .sg-news__consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        cursor: pointer;
+      }
+
+      .sg-news__consent input {
+        flex: 0 0 auto;
+        width: 1.15rem;
+        height: 1.15rem;
+        margin: 0.15rem 0 0;
+        accent-color: var(--primary-500);
+        cursor: pointer;
+      }
+
+      .sg-news__consent span {
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--foreground-600);
+      }
+
+      .sg-news__msg {
+        margin: 1rem 0 0;
+        padding: 0.75rem 1rem;
+        border-radius: 1rem;
+        font-size: 13px;
+      }
+
+      .sg-news__msg.is-success {
+        background: var(--foreground-950);
+        color: var(--background-50);
+      }
+
+      .sg-news__msg.is-error {
+        background: var(--primary-100);
+        color: var(--primary-900);
+      }
+
+      .sg-news__msg[hidden] {
+        display: none;
+      }
+
+      .sg-footer__main {
+        padding: 4rem var(--shell-x);
+      }
+
+      @media (min-width: 768px) {
+        .sg-footer__main {
+          padding: 5rem var(--shell-x);
+        }
+      }
+
+      .sg-footer__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .sg-footer__grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 2rem;
+        }
+      }
+
+      .sg-col-brand {
+        grid-column: span 2;
+        min-width: 0;
+      }
+
+      .sg-col-nav {
+        min-width: 0;
+      }
+
+      .sg-col-visit {
+        grid-column: span 2;
+        min-width: 0;
+      }
+
+      @media (min-width: 768px) {
+        .sg-col-brand {
+          grid-column: span 4;
+        }
+
+        .sg-col-nav {
+          grid-column: span 2;
+        }
+
+        .sg-col-visit {
+          grid-column: span 2;
+        }
+      }
+
+      .sg-footer__logo img {
+        height: 2.25rem;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .sg-footer__blurb {
+        margin: 1.5rem 0 0;
+        max-width: 20rem;
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--foreground-700);
+      }
+
+      .sg-social {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .sg-social a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(22, 22, 22, 0.15);
+        color: var(--foreground-800);
+        font-size: 14px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .sg-social a:hover {
+        background: var(--foreground-950);
+        color: var(--background-50);
+        border-color: var(--foreground-950);
+      }
+
+      .sg-follow {
+        margin: 1rem 0 0;
+        font-family: var(--font-label);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--foreground-500);
+      }
+
+      .sg-broker {
+        margin-top: 1.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--background-300);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .sg-broker__name {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--foreground-950);
+      }
+
+      .sg-broker p {
+        margin: 0.25rem 0 0;
+        color: var(--foreground-700);
+      }
+
+      .sg-broker address {
+        margin: 1rem 0 0;
+        font-style: normal;
+        color: var(--foreground-700);
+      }
+
+      .sg-broker address span {
+        display: block;
+      }
+
+      .sg-broker__phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        font-family: var(--font-heading);
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--foreground-950);
+        transition: color 0.2s ease;
+      }
+
+      .sg-broker__phone:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-broker__note {
+        margin-top: 0.75rem !important;
+        font-size: 12px;
+        color: var(--foreground-500);
+      }
+
+      .sg-broker__note a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        color: var(--foreground-800);
+      }
+
+      .sg-broker__note a:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-footer__heading {
+        margin: 0 0 1rem;
+        font-family: var(--font-label);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--foreground-500);
+      }
+
+      .sg-footer__heading a:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-footer__list li + li {
+        margin-top: 0.625rem;
+      }
+
+      .sg-footer__list a {
+        font-size: 14px;
+        color: var(--foreground-700);
+        transition: color 0.2s ease;
+      }
+
+      .sg-footer__list a:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-visit address {
+        margin: 0;
+        font-style: normal;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--foreground-700);
+      }
+
+      .sg-visit__phone {
+        display: block;
+        margin-top: 0.75rem;
+        font-family: var(--font-heading);
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--foreground-950);
+        transition: color 0.2s ease;
+      }
+
+      .sg-visit__email {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 14px;
+        word-break: break-all;
+        color: var(--foreground-700);
+        transition: color 0.2s ease;
+      }
+
+      .sg-visit__phone:hover,
+      .sg-visit__email:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-equal-housing {
+        width: 4rem;
+        height: auto;
+        margin-top: 1.25rem;
+      }
+
+      .sg-footer__legal {
+        border-top: 1px solid var(--background-300);
+      }
+
+      .sg-footer__legal-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem var(--shell-x);
+      }
+
+      @media (min-width: 1024px) {
+        .sg-footer__legal-inner {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .sg-footer__legal p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--foreground-600);
+      }
+
+      .sg-footer__legal p + p {
+        margin-top: 0.25rem;
+      }
+
+      .sg-footer__legal a:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-legal-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .sg-legal-nav a {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--foreground-700);
+        text-underline-offset: 4px;
+        transition: color 0.2s ease;
+      }
+
+      .sg-legal-nav a:hover {
+        color: var(--primary-500);
+        text-decoration: underline;
+      }
+
+      .sg-footer__bottom {
+        background: rgba(239, 239, 239, 0.6);
+        border-top: 1px solid var(--background-300);
+      }
+
+      .sg-footer__bottom-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.625rem;
+        padding: 0.875rem var(--shell-x);
+      }
+
+      @media (min-width: 640px) {
+        .sg-footer__bottom-inner {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .sg-footer__bottom-left {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+        font-size: 12px;
+      }
+
+      .sg-footer__bottom-left a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        color: var(--foreground-600);
+        transition: color 0.2s ease;
+      }
+
+      .sg-footer__bottom-left a:hover {
+        color: var(--primary-500);
+      }
+
+      .sg-footer__bottom-left i {
+        font-size: 13px;
+      }
+
+      .sg-footer__sep {
+        display: none;
+        width: 1px;
+        height: 0.75rem;
+        background: var(--background-400);
+      }
+
+      @media (min-width: 640px) {
+        .sg-footer__sep {
+          display: block;
+        }
+      }
+
+      .sg-footer__wordmark {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--foreground-900);
+      }
+
+      .sg-footer__wordmark span {
+        color: var(--primary-500);
+        margin-left: 3px;
+      }
+
+      .sg-footer__region {
+        margin: 0;
+        font-family: var(--font-label);
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--foreground-400);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="sg-header">
+      <div class="sg-header__inner">
+        <div class="sg-pill" id="sg-pill">
+          <a class="sg-logo" href="https://scripare.com/" aria-label="The Scripa Group home">
+            <img
+              src="https://scripare.com/project_files/a843699e-03de-4bca-9808-014378623771/7b3d524b-90d1-4d64-934a-3ce6016a4a5f_compressed_Scripa-Group-Logo-black-transparent.png.webp"
+              alt="The Scripa Group"
+              title="The Scripa Group real estate brokerage"
+              referrerpolicy="no-referrer"
+              draggable="false"
+              data-sg-asset="logo"
+            />
+          </a>
+
+          <span class="sg-divider" aria-hidden="true"></span>
+
+          <nav class="sg-nav" aria-label="Main navigation">
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/">Home</a>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/commercial-services">
+                Services
+                <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+              </a>
+              <div class="sg-dropdown">
+                <div class="sg-dropdown__panel">
+                  <a class="sg-dropdown__link" href="https://scripare.com/commercial-services">
+                    Commercial Services <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/residential-services">
+                    Residential Services <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/property-management">
+                    Property Management <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/development-advisory">
+                    Development &amp; Advisory <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/listings">
+                Listings
+                <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+              </a>
+              <div class="sg-dropdown">
+                <div class="sg-dropdown__panel">
+                  <a class="sg-dropdown__link" href="https://scripare.com/listings">
+                    Featured Listings <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/listings?type=commercial">
+                    Commercial <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/listings?type=residential">
+                    Residential <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/about">
+                About
+                <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+              </a>
+              <div class="sg-dropdown">
+                <div class="sg-dropdown__panel">
+                  <a class="sg-dropdown__link" href="https://scripare.com/about">
+                    About Us <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/team">
+                    Our Team <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/news">
+                    Scripa News <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/resources">
+                Resources
+                <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+              </a>
+              <div class="sg-dropdown">
+                <div class="sg-dropdown__panel is-wide">
+                  <a class="sg-dropdown__link" href="https://scripare.com/listings">
+                    Listings <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/buyer-guide">
+                    Buyer Guide <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/seller-guide">
+                    Seller Guide <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/neighborhoods">
+                    Neighborhoods <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/relocation">
+                    Relocation to Syracuse <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/videos">
+                    Property Films <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                  <a class="sg-dropdown__link" href="https://scripare.com/contact">
+                    Contact Us <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/reviews">Reviews</a>
+            </div>
+
+            <div class="sg-nav__item">
+              <a class="sg-nav__link" href="https://scripare.com/contact">Contact</a>
+            </div>
+          </nav>
+
+          <div class="sg-status">
+            <span class="sg-status__dot" aria-hidden="true"></span>
+            <span class="sg-status__label">Brewerton NY - Open</span>
+          </div>
+
+          <a class="sg-call" href="tel:+13154521200">
+            <i class="ri-phone-fill" aria-hidden="true"></i>
+            <span>Call now</span>
+          </a>
+
+          <button
+            class="sg-burger"
+            id="sg-burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="sg-drawer"
+          >
+            <i class="ri-menu-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="sg-drawer" id="sg-drawer">
+      <div class="sg-drawer__scrim" data-drawer-close></div>
+      <div class="sg-drawer__panel" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <a class="sg-drawer__link" href="https://scripare.com/">Home</a>
+
+        <div>
+          <button class="sg-drawer__toggle" type="button" aria-expanded="false" aria-controls="sg-sub-services">
+            Services <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="sg-drawer__sub" id="sg-sub-services">
+            <a class="sg-drawer__sublink" href="https://scripare.com/commercial-services">Commercial Services</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/residential-services">Residential Services</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/property-management">Property Management</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/development-advisory">Development &amp; Advisory</a>
+          </div>
+        </div>
+
+        <div>
+          <button class="sg-drawer__toggle" type="button" aria-expanded="false" aria-controls="sg-sub-listings">
+            Listings <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="sg-drawer__sub" id="sg-sub-listings">
+            <a class="sg-drawer__sublink" href="https://scripare.com/listings">Featured Listings</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/listings?type=commercial">Commercial</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/listings?type=residential">Residential</a>
+          </div>
+        </div>
+
+        <div>
+          <button class="sg-drawer__toggle" type="button" aria-expanded="false" aria-controls="sg-sub-about">
+            About <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="sg-drawer__sub" id="sg-sub-about">
+            <a class="sg-drawer__sublink" href="https://scripare.com/about">About Us</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/team">Our Team</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/news">Scripa News</a>
+          </div>
+        </div>
+
+        <div>
+          <button class="sg-drawer__toggle" type="button" aria-expanded="false" aria-controls="sg-sub-resources">
+            Resources <i class="ri-arrow-down-s-line" aria-hidden="true"></i>
+          </button>
+          <div class="sg-drawer__sub" id="sg-sub-resources">
+            <a class="sg-drawer__sublink" href="https://scripare.com/listings">Listings</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/buyer-guide">Buyer Guide</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/seller-guide">Seller Guide</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/neighborhoods">Neighborhoods</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/relocation">Relocation to Syracuse</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/videos">Property Films</a>
+            <a class="sg-drawer__sublink" href="https://scripare.com/contact">Contact Us</a>
+          </div>
+        </div>
+
+        <a class="sg-drawer__link" href="https://scripare.com/reviews">
+          Reviews <i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </a>
+        <a class="sg-drawer__link" href="https://scripare.com/contact">
+          Contact <i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </a>
+
+        <a class="sg-drawer__call" href="tel:+13154521200">
+          <i class="ri-phone-fill" aria-hidden="true"></i>
+          Call (315) 452-1200
+        </a>
+      </div>
+    </div>
+
+    <main class="sg-main" id="idx-main">
+      <div id="idxStart"></div>
+      <div id="idxStop"></div>
+    </main>
+
+    <footer class="sg-footer">
+      <section class="sg-news" aria-labelledby="sg-news-title">
+        <div class="sg-news__inner">
+          <div class="sg-news__grid">
+            <div>
+              <p class="sg-eyebrow">Newsletter</p>
+              <h2 class="sg-news__title" id="sg-news-title">
+                Market insights, straight to your inbox.
+              </h2>
+              <p class="sg-news__copy">
+                Occasional updates on new listings, local market moves and Central New York
+                real estate. No spam, unsubscribe anytime.
+              </p>
+            </div>
+
+            <div>
+              <form
+                id="newsletter-signup"
+                data-readdy-form
+                novalidate
+                action="https://readdy.ai/api/form/davj4dmoc082o2i1k0r0"
+                method="post"
+              >
+                <div class="sg-form-aux" aria-hidden="true">
+                  <label for="newsletter_website_alt">Website</label>
+                  <input
+                    id="newsletter_website_alt"
+                    type="text"
+                    name="website_alt"
+                    tabindex="-1"
+                    autocomplete="off"
+                    readonly
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <input id="newsletter-consent-timestamp" type="hidden" name="consent_timestamp" value="" />
+                <input
+                  type="hidden"
+                  name="consent_statement"
+                  value="I agree to receive marketing emails, market updates and listing alerts from The Scripa Group. I understand I can unsubscribe at any time."
+                />
+
+                <div class="sg-news__row">
+                  <label class="sg-sr-only" for="newsletter-email">Email address</label>
+                  <input
+                    class="sg-input"
+                    id="newsletter-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@email.com"
+                    autocomplete="email"
+                  />
+                  <button class="sg-news__btn" type="submit" id="sg-news-submit">
+                    <span id="sg-news-submit-label">Subscribe</span>
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                  </button>
+                </div>
+
+                <label class="sg-news__consent" for="newsletter-consent">
+                  <input id="newsletter-consent" name="marketing_consent" type="checkbox" value="yes" />
+                  <span>
+                    I agree to receive marketing emails, market updates and listing alerts from
+                    The Scripa Group. I understand I can unsubscribe at any time.
+                  </span>
+                </label>
+
+                <p class="sg-news__msg" id="sg-news-message" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="sg-footer__main">
+        <div class="sg-footer__grid">
+          <div class="sg-col-brand">
+            <a class="sg-footer__logo" href="https://scripare.com/" aria-label="The Scripa Group home">
+              <img
+                src="https://scripare.com/project_files/a843699e-03de-4bca-9808-014378623771/7b3d524b-90d1-4d64-934a-3ce6016a4a5f_compressed_Scripa-Group-Logo-black-transparent.png.webp"
+                alt="The Scripa Group"
+                title="The Scripa Group real estate brokerage"
+                referrerpolicy="no-referrer"
+                data-sg-asset="logo"
+              />
+            </a>
+
+            <p class="sg-footer__blurb">
+              Commercial and residential real estate brokerage serving Brewerton and Central
+              New York.
+            </p>
+
+            <div class="sg-social">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="ri-facebook-fill" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="ri-instagram-line" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="ri-linkedin-fill" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <i class="ri-youtube-fill" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.google.com/maps"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Business Profile"
+              >
+                <i class="ri-google-fill" aria-hidden="true"></i>
+              </a>
+            </div>
+            <p class="sg-follow">Follow along</p>
+
+            <section class="sg-broker" aria-label="Licensed brokerage identification">
+              <p class="sg-broker__name">Scripa Group LLC</p>
+              <p>Licensed real estate broker, New York State</p>
+
+              <address>
+                <span>5771 Miller Road</span>
+                <span>Brewerton, NY 13029</span>
+              </address>
+
+              <a class="sg-broker__phone" href="tel:+13154521200">
+                <i class="ri-phone-fill" aria-hidden="true"></i>
+                <span>Office (315) 452-1200</span>
+              </a>
+
+              <p class="sg-broker__note">
+                Principal broker: Joe Scripa. License numbers for the brokerage and its agents
+                are available from the office on request and are listed on individual agent
+                profiles where provided.
+              </p>
+
+              <p class="sg-broker__note">
+                <a href="https://scripare.com/fair-housing">Fair Housing and Equal Housing Opportunity</a>
+              </p>
+            </section>
+          </div>
+
+          <nav class="sg-col-nav" aria-label="Services">
+            <h3 class="sg-footer__heading">
+              <a href="https://scripare.com/commercial-services">Services</a>
+            </h3>
+            <ul class="sg-footer__list">
+              <li><a href="https://scripare.com/commercial-services">Commercial Services</a></li>
+              <li><a href="https://scripare.com/residential-services">Residential Services</a></li>
+              <li><a href="https://scripare.com/property-management">Property Management</a></li>
+              <li><a href="https://scripare.com/development-advisory">Development &amp; Advisory</a></li>
+            </ul>
+          </nav>
+
+          <nav class="sg-col-nav" aria-label="Company">
+            <h3 class="sg-footer__heading">
+              <a href="https://scripare.com/about">Company</a>
+            </h3>
+            <ul class="sg-footer__list">
+              <li><a href="https://scripare.com/about">About</a></li>
+              <li><a href="https://scripare.com/team">Team</a></li>
+              <li><a href="https://scripare.com/careers">Careers</a></li>
+              <li><a href="https://scripare.com/reviews">Reviews</a></li>
+              <li><a href="https://scripare.com/news">Scripa News</a></li>
+            </ul>
+          </nav>
+
+          <nav class="sg-col-nav" aria-label="Resources">
+            <h3 class="sg-footer__heading">
+              <a href="https://scripare.com/resources">Resources</a>
+            </h3>
+            <ul class="sg-footer__list">
+              <li><a href="https://scripare.com/listings">Listings</a></li>
+              <li><a href="https://scripare.com/buyer-guide">Buyer Guide</a></li>
+              <li><a href="https://scripare.com/seller-guide">Seller Guide</a></li>
+              <li><a href="https://scripare.com/neighborhoods">Neighborhoods</a></li>
+              <li><a href="https://scripare.com/relocation">Relocation to Syracuse</a></li>
+              <li><a href="https://scripare.com/videos">Films</a></li>
+              <li><a href="https://scripare.com/contact">Contact Us</a></li>
+            </ul>
+          </nav>
+
+          <div class="sg-col-visit sg-visit">
+            <h3 class="sg-footer__heading">
+              <a href="https://scripare.com/contact">Visit us</a>
+            </h3>
+
+            <address>
+              5771 Miller Road<br />
+              Brewerton, NY 13029
+            </address>
+
+            <a class="sg-visit__phone" href="tel:+13154521200">(315) 452-1200</a>
+            <a class="sg-visit__email" href="mailto:info@scripagroup.com">info@scripagroup.com</a>
+
+            <img
+              class="sg-equal-housing"
+              src="https://scripare.com/project_files/a843699e-03de-4bca-9808-014378623771/81e0f8c5-9690-4193-a32d-b8ded0e25bac_compressed_fair-housing-icon.webp"
+              alt="Equal Housing Opportunity"
+              title="Equal Housing Opportunity"
+              width="64"
+              height="64"
+              referrerpolicy="no-referrer"
+              data-sg-asset="housing"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-footer__legal">
+        <div class="sg-footer__legal-inner">
+          <div>
+            <p>&copy; 2026 Scripa Group LLC. All rights reserved.</p>
+            <p>
+              Scripa Group LLC &middot; 5771 Miller Road, Brewerton, NY 13029 &middot;
+              <a href="tel:+13154521200">(315) 452-1200</a>
+            </p>
+          </div>
+
+          <nav class="sg-legal-nav" aria-label="Legal and disclosure pages">
+            <ul>
+              <li><a href="https://scripare.com/fair-housing">Fair Housing</a></li>
+              <li>
+                <a href="https://scripare.com/standardized-operating-procedure">
+                  Standardized Operating Procedure
+                </a>
+              </li>
+              <li><a href="https://scripare.com/privacy">Privacy Policy</a></li>
+              <li><a href="https://scripare.com/accessibility">Accessibility Statement</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="sg-footer__bottom">
+        <div class="sg-footer__bottom-inner">
+          <div class="sg-footer__bottom-left">
+            <a href="https://app.nocoos.com" target="_blank" rel="noopener noreferrer">
+              <i class="ri-lock-2-line" aria-hidden="true"></i>
+              Admin Login
+            </a>
+            <span class="sg-footer__sep" aria-hidden="true"></span>
+            <a href="https://nocoos.com" target="_blank" rel="noopener noreferrer">
+              Built on
+              <span class="sg-footer__wordmark">NOCO<span>OS</span></span>
+            </a>
+          </div>
+          <p class="sg-footer__region">Serving Central New York</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var assetSources = {
+          logo:
+            "https://" +
+            "storage.helloreaddy" +
+            ".io/project_files/a843699e-03de-4bca-9808-014378623771/7b3d524b-90d1-4d64-934a-3ce6016a4a5f_compressed_Scripa-Group-Logo-black-transparent.png.webp",
+          housing:
+            "https://" +
+            "storage.helloreaddy" +
+            ".io/project_files/a843699e-03de-4bca-9808-014378623771/81e0f8c5-9690-4193-a32d-b8ded0e25bac_compressed_fair-housing-icon.webp"
+        };
+
+        function applyAssetFallback(img) {
+          if (!img) return;
+          var fallback = assetSources[img.getAttribute("data-sg-asset")];
+          if (!fallback) return;
+          if (img.getAttribute("data-sg-fallback") === "used") return;
+          if (img.currentSrc === fallback || img.getAttribute("src") === fallback) return;
+          img.setAttribute("data-sg-fallback", "used");
+          img.src = fallback;
+        }
+
+        var assetImages = document.querySelectorAll("img[data-sg-asset]");
+        for (var a = 0; a < assetImages.length; a += 1) {
+          (function (img) {
+            img.addEventListener("error", function () {
+              applyAssetFallback(img);
+            });
+            if (img.complete && img.naturalWidth === 0) {
+              applyAssetFallback(img);
+            }
+          })(assetImages[a]);
+        }
+
+        var pill = document.getElementById("sg-pill");
+        var burger = document.getElementById("sg-burger");
+        var drawer = document.getElementById("sg-drawer");
+        var body = document.body;
+
+        function onScroll() {
+          if (!pill) return;
+          pill.classList.toggle("is-condensed", window.scrollY >= 24);
+        }
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        function setDrawer(open) {
+          if (!drawer || !burger) return;
+          drawer.classList.toggle("is-open", open);
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          var icon = burger.querySelector("i");
+          if (icon) {
+            icon.className = open ? "ri-close-line" : "ri-menu-line";
+          }
+          body.style.overflow = open ? "hidden" : "";
+          if (!open) {
+            var toggles = drawer.querySelectorAll(".sg-drawer__toggle");
+            for (var i = 0; i < toggles.length; i += 1) {
+              toggles[i].setAttribute("aria-expanded", "false");
+            }
+            var subs = drawer.querySelectorAll(".sg-drawer__sub");
+            for (var j = 0; j < subs.length; j += 1) {
+              subs[j].classList.remove("is-open");
+            }
+          }
+        }
+
+        if (burger && drawer) {
+          burger.addEventListener("click", function () {
+            setDrawer(!drawer.classList.contains("is-open"));
+          });
+
+          drawer.addEventListener("click", function (event) {
+            var target = event.target;
+            if (target.hasAttribute && target.hasAttribute("data-drawer-close")) {
+              setDrawer(false);
+              return;
+            }
+            if (target.closest && target.closest("a")) {
+              setDrawer(false);
+            }
+          });
+
+          var toggles = drawer.querySelectorAll(".sg-drawer__toggle");
+          for (var k = 0; k < toggles.length; k += 1) {
+            toggles[k].addEventListener("click", function () {
+              var expanded = this.getAttribute("aria-expanded") === "true";
+              this.setAttribute("aria-expanded", expanded ? "false" : "true");
+              var panel = document.getElementById(this.getAttribute("aria-controls"));
+              if (panel) {
+                panel.classList.toggle("is-open", !expanded);
+              }
+            });
+          }
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            setDrawer(false);
+          }
+        });
+
+        var form = document.getElementById("newsletter-signup");
+        var message = document.getElementById("sg-news-message");
+        var submitBtn = document.getElementById("sg-news-submit");
+        var submitLabel = document.getElementById("sg-news-submit-label");
+        var stamp = document.getElementById("newsletter-consent-timestamp");
+
+        function showMessage(text, kind) {
+          if (!message) return;
+          message.textContent = text;
+          message.className = "sg-news__msg " + (kind === "success" ? "is-success" : "is-error");
+          message.hidden = false;
+        }
+
+        if (form) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            var consent = form.querySelector('input[name="marketing_consent"]');
+            if (consent && !consent.checked) {
+              showMessage(
+                "Please tick the box to confirm you would like to receive marketing emails.",
+                "error"
+              );
+              return;
+            }
+
+            var emailField = form.querySelector('input[name="email"]');
+            var emailValue = emailField ? String(emailField.value || "").trim() : "";
+            if (!emailValue || emailValue.indexOf("@") === -1) {
+              showMessage("Please enter a valid email address.", "error");
+              return;
+            }
+
+            if (stamp) {
+              stamp.value = new Date().toISOString();
+            }
+
+            var honeypot = form.querySelector('input[name="website_alt"]');
+            if (honeypot && String(honeypot.value || "").trim().length > 0) {
+              showMessage("You are on the list. Watch your inbox.", "success");
+              form.reset();
+              return;
+            }
+
+            var formData = new FormData(form);
+            formData.delete("website_alt");
+            var payload = new URLSearchParams();
+            formData.forEach(function (value, key) {
+              payload.append(key, String(value));
+            });
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitLabel) submitLabel.textContent = "Joining";
+
+            fetch("https://readdy.ai/api/form/davj4dmoc082o2i1k0r0", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: payload.toString(),
+            })
+              .then(function (response) {
+                return response.text().then(function (text) {
+                  var parsed = null;
+                  try {
+                    parsed = JSON.parse(text);
+                  } catch (error) {
+                    parsed = null;
+                  }
+                  var serverMsg =
+                    (parsed && parsed.meta && (parsed.meta.message || parsed.meta.detail)) ||
+                    (parsed && parsed.message) ||
+                    text ||
+                    "";
+                  if (response.ok && parsed && parsed.code === "OK") {
+                    showMessage("You are on the list. Watch your inbox.", "success");
+                    form.reset();
+                  } else {
+                    showMessage(
+                      serverMsg || "Something went wrong. Please try again or call us directly.",
+                      "error"
+                    );
+                  }
+                });
+              })
+              .catch(function () {
+                showMessage("Network issue. Please try again or call us directly.", "error");
+              })
+              .then(function () {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = "Subscribe";
+              });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

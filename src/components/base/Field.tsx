@@ -1,25 +1,11 @@
-import {
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
-} from "react";
+import { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const fieldBase =
-  "mt-2 w-full rounded-2xl bg-background-50 border border-background-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none px-4 py-3.5 text-sm text-foreground-950 placeholder:text-foreground-400 transition-all";
+  "mt-2 w-full rounded-2xl bg-background-50 border border-background-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none px-4 py-3.5 text-base text-foreground-950 placeholder:text-foreground-400 transition-all sm:text-sm";
 
-export function FieldLabel({
-  htmlFor,
-  children,
-}: {
-  htmlFor: string;
-  children: ReactNode;
-}) {
+export function FieldLabel({ htmlFor, children }: { htmlFor: string; children: ReactNode }) {
   return (
-    <label
-      htmlFor={htmlFor}
-      className="text-[11px] uppercase tracking-[0.25em] text-foreground-500 font-label"
-    >
+    <label htmlFor={htmlFor} className="text-[11px] uppercase tracking-[0.25em] text-foreground-500 font-label">
       {children}
     </label>
   );

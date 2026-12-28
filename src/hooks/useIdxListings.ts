@@ -29,9 +29,7 @@ export default function useIdxListings(): UseIdxListingsResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [configured, setConfigured] = useState(true);
-  const [verification, setVerification] = useState<IdxVerification>(
-    EMPTY_FEED.verification,
-  );
+  const [verification, setVerification] = useState<IdxVerification>(EMPTY_FEED.verification);
   const [nonce, setNonce] = useState(0);
 
   useEffect(() => {
@@ -57,16 +55,8 @@ export default function useIdxListings(): UseIdxListingsResult {
         if (!cancelled) setLoading(false);
       });
 
-    const handleCustomUpdate = () => {
-      clearIdxMemo();
-      setNonce((v) => v + 1);
-    };
-
-    window.addEventListener("scripa_listings_updated", handleCustomUpdate);
-
     return () => {
       cancelled = true;
-      window.removeEventListener("scripa_listings_updated", handleCustomUpdate);
     };
   }, [nonce]);
 

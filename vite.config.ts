@@ -2,10 +2,12 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import AutoImport from "unplugin-auto-import/vite";
+// import { readdyJsxRuntimeProxyPlugin } from "./vite.jsx-runtime-proxy";
 
 const base = process.env.BASE_PATH || "/";
 const isPreview = process.env.IS_PREVIEW ? true : false;
-
+//const proxyPlugins = isPreview ? [readdyJsxRuntimeProxyPlugin()] : [];
+// https://vite.dev/config/
 export default defineConfig({
   define: {
     __BASE_PATH__: JSON.stringify(base),
@@ -15,6 +17,7 @@ export default defineConfig({
     __READDY_AI_DOMAIN__: JSON.stringify(process.env.READDY_AI_DOMAIN || ""),
   },
   plugins: [
+    // ...proxyPlugins,
     react(),
     AutoImport({
       imports: [
@@ -47,6 +50,19 @@ export default defineConfig({
           ],
         },
         {
+          "react-router-dom": [
+            "useNavigate",
+            "useLocation",
+            "useParams",
+            "useSearchParams",
+            "Link",
+            "NavLink",
+            "Navigate",
+            "Outlet",
+          ],
+        },
+        // React i18n
+        {
           "react-i18next": ["useTranslation", "Trans"],
         },
       ],
@@ -56,11 +72,11 @@ export default defineConfig({
   base,
   build: {
     sourcemap: true,
-    outDir: "out",
+    outDir: 'out',
   },
   resolve: {
     alias: {
-      "@": resolve(import.meta.dirname, "./src"),
+      "@": resolve(__dirname, "./src"),
     },
   },
   server: {

@@ -29,8 +29,7 @@ export default function AgentHero({ member }: AgentHeroProps) {
               {member.name}
             </h1>
             <p className="mt-6 max-w-xl text-base md:text-lg text-background-200 leading-relaxed">
-              {member.tagline ||
-                "Residential Real Estate Across Central New York"}
+              {member.tagline || "Residential Real Estate Across Central New York"}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">

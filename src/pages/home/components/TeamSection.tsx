@@ -10,10 +10,7 @@ export default function TeamSection() {
       <div className="px-6 md:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div
-              data-reveal
-              className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
-            >
+            <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
               <span className="w-2 h-2 rounded-full bg-primary-500" />
               The team
             </div>

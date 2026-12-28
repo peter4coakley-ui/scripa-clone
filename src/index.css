@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -70,13 +70,26 @@
   --foreground-900: 0.19 0 0;
   --foreground-950: 0.12 0 0;
 
-  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
-  --font-label: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-label: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchor jumps clear of the fixed header on small screens. */
+  scroll-padding-top: 6.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Tappable controls should never flash a grey box on touch devices. */
+a,
+button,
+input,
+select,
+textarea,
+label {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Hide the native mouse pointer on desktop so only the custom dot + ring shows.
@@ -106,8 +119,7 @@ html.lenis {
   will-change: transform;
 }
 
-html,
-body {
+html, body {
   background-color: oklch(var(--background-50));
   color: oklch(var(--foreground-950));
   font-family: var(--font-body);
@@ -117,6 +129,17 @@ body {
 
 body {
   overflow-x: hidden;
+}
+
+/* Swipeable rows on touch devices: keep momentum, hide the rail. */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 /* Anti-spam honeypot, hidden without obvious utility classes */
@@ -171,12 +194,8 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Marquee */
 @keyframes marquee-x {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 .animate-marquee {
   animation: marquee-x 40s linear infinite;
@@ -184,40 +203,22 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Floating breathe */
 @keyframes float-breathe {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
 }
-.animate-float-breathe {
-  animation: float-breathe 6s ease-in-out infinite;
-}
+.animate-float-breathe { animation: float-breathe 6s ease-in-out infinite; }
 
 /* Shine sweep for buttons */
 @keyframes shine-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(220%) skewX(-20deg);
-  }
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
 }
-.animate-shine {
-  position: relative;
-}
+.animate-shine { position: relative; }
 .animate-shine::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    oklch(var(--background-50) / 0.3) 50%,
-    transparent 70%
-  );
+  background: linear-gradient(105deg, transparent 30%, oklch(var(--background-50) / 0.3) 50%, transparent 70%);
   transform: translateX(-120%) skewX(-20deg);
   pointer-events: none;
 }
@@ -248,10 +249,7 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Grain texture overlay */
 .grain-overlay {
-  background-image: radial-gradient(
-    oklch(var(--foreground-950) / 0.05) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(oklch(var(--foreground-950) / 0.05) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
@@ -277,9 +275,7 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Card lift */
 .card-lift {
-  transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .card-lift:hover {
   transform: translateY(-6px);
@@ -317,4 +313,151 @@ input[type="search"]::-webkit-search-decoration {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Long-form reading column used only by Scripa News articles. */
+.article-prose {
+  max-width: 45rem;
+}
+.article-prose > *:first-child {
+  margin-top: 0;
+}
+.article-prose p {
+  margin-top: 1.15rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: oklch(var(--foreground-700));
+}
+.article-prose > p:first-of-type {
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  color: oklch(var(--foreground-900));
+}
+.article-prose h2 {
+  margin-top: 3rem;
+  scroll-margin-top: 7rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: oklch(var(--foreground-950));
+}
+.article-prose h3 {
+  margin-top: 2rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: oklch(var(--foreground-950));
+}
+.article-prose ul {
+  margin-top: 1.15rem;
+  padding-left: 0;
+  list-style: none;
+}
+.article-prose li {
+  position: relative;
+  margin-top: 0.7rem;
+  padding-left: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: oklch(var(--foreground-700));
+}
+.article-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: oklch(var(--primary-500));
+}
+.article-prose a {
+  color: oklch(var(--foreground-950));
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: oklch(var(--primary-300));
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.article-prose a:hover {
+  color: oklch(var(--primary-600));
+}
+.article-prose strong {
+  color: oklch(var(--foreground-950));
+  font-weight: 700;
+}
+.article-prose .article-note {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 1.25rem;
+  border: 1px solid oklch(var(--background-200));
+  background: oklch(var(--background-100));
+}
+.article-prose .article-note p {
+  margin-top: 0;
+  font-size: 0.95rem;
+  color: oklch(var(--foreground-700));
+}
+@media (min-width: 768px) {
+  .article-prose h2 {
+    font-size: 1.85rem;
+  }
+}
+
+/* IDX Broker listings carousel mounted directly in the homepage.
+   The widget owns its own markup and shadow tree, so these rules only keep the
+   holder fluid, let the widget size itself, and stop nested scrollbars. */
+[data-idx-listings-carousel-holder] {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  font-family: var(--font-body);
+}
+
+[data-idx-listings-carousel-holder] *,
+[data-idx-listings-carousel-holder] *::before,
+[data-idx-listings-carousel-holder] *::after {
+  box-sizing: border-box;
+}
+
+[data-idx-listings-carousel-holder] idx-listings-showcase {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+[data-idx-listings-carousel-holder] img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* IDX Broker residential showcase mounted directly in the Listings page.
+   Same contract as the carousel: fluid holder, natural height, no nested
+   scrollbars. Images are only capped in width so the widget's own proportions
+   are never distorted. */
+[data-idx-residential-holder] {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  font-family: var(--font-body);
+}
+
+[data-idx-residential-holder] *,
+[data-idx-residential-holder] *::before,
+[data-idx-residential-holder] *::after {
+  box-sizing: border-box;
+}
+
+[data-idx-residential-holder] idx-listings-showcase {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+[data-idx-residential-holder] img {
+  max-width: 100%;
 }

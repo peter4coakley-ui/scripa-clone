@@ -1,5 +1,5 @@
 import PropertySearchBar from "@/components/feature/PropertySearchBar";
-import { MLS_SHOWCASE_URL } from "@/mocks/site";
+import { buildIdxSearchUrl } from "@/lib/idxSearch";
 import {
   BATH_OPTIONS,
   BED_OPTIONS,
@@ -20,7 +20,7 @@ interface ListingsSearchPanelProps {
 }
 
 const selectClass =
-  "w-full min-w-0 box-border cursor-pointer rounded-full border border-background-300 bg-background-50 px-4 py-2.5 text-sm text-foreground-950 transition-colors hover:border-foreground-400 focus:border-primary-400 focus:outline-none focus:ring-4 focus:ring-primary-500/10";
+  "w-full min-w-0 box-border cursor-pointer rounded-full border border-background-300 bg-background-50 px-4 py-2.5 text-base text-foreground-950 transition-colors hover:border-foreground-400 focus:border-primary-400 focus:outline-none focus:ring-4 focus:ring-primary-500/10 sm:text-sm";
 
 const labelClass =
   "block mb-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground-500 font-label";
@@ -45,12 +45,10 @@ export default function ListingsSearchPanel({
               Property search
             </span>
             <a
-              href={MLS_SHOWCASE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={buildIdxSearchUrl(search.q)}
               className="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground-600 transition-colors hover:text-primary-500"
             >
-              Search the full MLS
+              Search all of Central New York
               <i
                 className="ri-arrow-right-up-line text-sm transition-transform group-hover:-translate-y-0.5"
                 aria-hidden="true"
@@ -94,10 +92,7 @@ export default function ListingsSearchPanel({
                 name="category"
                 value={search.category}
                 onChange={(event) =>
-                  onChange({
-                    category: event.target
-                      .value as PropertySearchState["category"],
-                  })
+                  onChange({ category: event.target.value as PropertySearchState["category"] })
                 }
                 className={selectClass}
               >
@@ -159,10 +154,7 @@ export default function ListingsSearchPanel({
                 className={selectClass}
               >
                 {PRICE_OPTIONS.map((option) => (
-                  <option
-                    key={`min-${option.value || "none"}`}
-                    value={option.value}
-                  >
+                  <option key={`min-${option.value || "none"}`} value={option.value}>
                     {option.label}
                   </option>
                 ))}
@@ -181,10 +173,7 @@ export default function ListingsSearchPanel({
                 className={selectClass}
               >
                 {MAX_PRICE_OPTIONS.map((option) => (
-                  <option
-                    key={`max-${option.value || "none"}`}
-                    value={option.value}
-                  >
+                  <option key={`max-${option.value || "none"}`} value={option.value}>
                     {option.label}
                   </option>
                 ))}
@@ -200,9 +189,7 @@ export default function ListingsSearchPanel({
                 name="sort"
                 value={search.sort}
                 onChange={(event) =>
-                  onChange({
-                    sort: event.target.value as PropertySearchState["sort"],
-                  })
+                  onChange({ sort: event.target.value as PropertySearchState["sort"] })
                 }
                 className={selectClass}
               >
@@ -215,9 +202,9 @@ export default function ListingsSearchPanel({
 
           <div className="mt-4 flex flex-col gap-3 border-t border-background-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-foreground-600">
-              Search runs across every active listing our brokerage publishes
-              from the MLS. Full MLS inventory is not available through this
-              connection.
+              Search covers the residential inventory our brokerage publishes from the MLS
+              plus the commercial property our own team represents. Full MLS inventory is not
+              available through this connection.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[11px] uppercase tracking-[0.18em] text-foreground-500 font-label">
@@ -233,10 +220,7 @@ export default function ListingsSearchPanel({
                   onClick={onClear}
                   className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground-950 px-4 py-2 text-xs font-semibold text-background-50 transition-colors hover:bg-foreground-800"
                 >
-                  <i
-                    className="ri-close-circle-line text-sm"
-                    aria-hidden="true"
-                  />
+                  <i className="ri-close-circle-line text-sm" aria-hidden="true" />
                   Clear all
                 </button>
               )}

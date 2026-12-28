@@ -36,8 +36,7 @@ export const LISTINGS: Listing[] = [
     title: "445-447 S. Main Street",
     img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/968b9231-1bd4-4130-89ca-25fac6ff50a7_compressed_Available_445-447-S-Main-Street-1.webp",
     specs: ["Medical, Business", "Available"],
-    summary:
-      "A commercial building on S. Main Street in North Syracuse, offered for medical and business use.",
+    summary: "A commercial building on S. Main Street in North Syracuse, offered for medical and business use.",
     description: [
       "445-447 S. Main Street is a commercial property in the Village of North Syracuse, north of the city of Syracuse in Onondaga County.",
       "The building is listed for medical and business occupancy. Space configuration, lease or sale terms and current pricing are confirmed directly by our commercial team.",
@@ -51,8 +50,7 @@ export const LISTINGS: Listing[] = [
     area: "Brewerton, NY",
     img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/6955c813-7f78-49a0-9d0d-ae86b194b5d4_compressed_37_3_Henry_Beach_Drive37_mls-e1761323355898.webp",
     specs: ["Single family", "Available"],
-    summary:
-      "A single family home in Brewerton, on the north shore of Oneida Lake.",
+    summary: "A single family home in Brewerton, on the north shore of Oneida Lake.",
     description: [
       "A single family residential property in Brewerton, an Onondaga County village on the north shore of Oneida Lake.",
       "Bedroom count, lot size and current pricing are confirmed by our residential team before showings are arranged.",
@@ -141,8 +139,7 @@ export const LISTINGS: Listing[] = [
     title: "7787 Oswego Road",
     img: "https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/ac0715e0-7fa7-4e88-ac14-5043ccd7ba12_compressed_7787-oswego-road-1.webp",
     specs: ["One space for lease", "Building for sale"],
-    summary:
-      "A commercial property in the Central New York market, offered for sale or lease.",
+    summary: "A commercial property in the Central New York market, offered for sale or lease.",
     description: [
       "Commercial property for sale and one unit available for lease, suited to retail, office and mixed use occupancy.",
       "The address, available square footage, lease rate and sale price are confirmed directly by our commercial team before showings are arranged.",

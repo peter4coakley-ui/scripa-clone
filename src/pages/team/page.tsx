@@ -22,7 +22,7 @@ export default function TeamPage() {
             <span className="text-primary-500">Achieves More.</span>
           </>
         }
-        subtitle="One team, one point of contact, from the first walkthrough to the closing table."
+        subtitle="One team, from the first walkthrough to the closing table."
         image="https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/aa0bbf3d-88b7-455f-a054-29f3609d0126_compressed_advisory-1-scaled.webp"
       />
 
@@ -33,19 +33,15 @@ export default function TeamPage() {
               The people behind the deals.
             </h2>
             <p className="mt-4 text-foreground-700 leading-relaxed">
-              Tap any team member to open their full profile with contact
-              details, bio, social links, and their current listings.
+              Tap any team member to open their full profile with contact details, bio,
+              social links, and their current listings.
             </p>
           </div>
           <TeamGrid showBio={false} />
         </div>
       </section>
 
-      <CTABand
-        variant="dark"
-        eyebrow="Join us"
-        title="Want to build with this team?"
-      />
+      <CTABand variant="dark" eyebrow="Join us" title="Want to build with this team?" />
     </div>
   );
 }

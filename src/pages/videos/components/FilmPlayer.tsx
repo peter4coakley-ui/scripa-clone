@@ -54,10 +54,7 @@ export default function FilmPlayer({
     const el = videoRef.current;
     if (!el || !total) return;
     const box = event.currentTarget.getBoundingClientRect();
-    const ratio = Math.min(
-      1,
-      Math.max(0, (event.clientX - box.left) / box.width),
-    );
+    const ratio = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
     el.currentTime = ratio * total;
     setCurrent(ratio * total);
   };
@@ -157,24 +154,14 @@ export default function FilmPlayer({
               aria-label={playing ? "Pause film" : "Play film"}
               className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-background-50/15 cursor-pointer transition-colors"
             >
-              <i
-                className={
-                  playing ? "ri-pause-fill text-lg" : "ri-play-fill text-lg"
-                }
-              />
+              <i className={playing ? "ri-pause-fill text-lg" : "ri-play-fill text-lg"} />
             </button>
             <button
               onClick={toggleMute}
               aria-label={muted ? "Unmute film" : "Mute film"}
               className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-background-50/15 cursor-pointer transition-colors"
             >
-              <i
-                className={
-                  muted
-                    ? "ri-volume-mute-line text-lg"
-                    : "ri-volume-up-line text-lg"
-                }
-              />
+              <i className={muted ? "ri-volume-mute-line text-lg" : "ri-volume-up-line text-lg"} />
             </button>
             <span className="ml-1 text-[11px] font-label tabular-nums text-background-200">
               {formatTime(current)} / {formatTime(total) || duration}

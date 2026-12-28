@@ -1,16 +1,15 @@
 import { useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import PageHero from "@/components/feature/PageHero";
 import ListingGrid from "@/components/feature/ListingGrid";
-import {
-  ListingFeedFallback,
-  ListingFeedSkeleton,
-} from "@/components/feature/ListingFeedState";
+import { ListingFeedFallback, ListingFeedSkeleton } from "@/components/feature/ListingFeedState";
 import CTABand from "@/components/feature/CTABand";
 import useScrollReveal from "@/hooks/useScrollReveal";
 import useIdxListings from "@/hooks/useIdxListings";
 import ListingsSearchPanel from "@/pages/listings/components/ListingsSearchPanel";
+import IdxResidentialWidget from "@/pages/listings/components/IdxResidentialWidget";
 import { CONTACT } from "@/mocks/site";
+import { COMMERCIAL_LISTINGS, combineInventory } from "@/lib/listingSources";
 import {
   applySearchToParams,
   deriveCities,
@@ -33,32 +32,44 @@ const PAGE_SIZE = 9;
 export default function ListingsPage() {
   const ref = useScrollReveal<HTMLDivElement>();
   const [params, setParams] = useSearchParams();
-  const { listings, featured, loading, error, isEmpty, reload } =
-    useIdxListings();
+  const { listings: feedListings, featured, loading, error, isEmpty, reload } = useIdxListings();
 
   const search = parseSearchState(params);
   const searching = isSearchActive(search);
+  /** The residential tab reads straight from the live IDX Broker widget. */
+  const residentialTab = !searching && params.get("type") === "residential";
 
   const rawTab = params.get("type");
-  const tab: BrowseTab =
-    rawTab === "commercial" || rawTab === "residential" ? rawTab : "all";
+  const tab: BrowseTab = rawTab === "commercial" || rawTab === "residential" ? rawTab : "all";
 
-  const cities = deriveCities(listings);
-  const commercial = listings.filter(
-    (listing) => listing.category.toLowerCase() === "commercial",
-  );
-  const browseItems = tab === "commercial" ? commercial : featured;
+  /** Curated commercial property plus MLS residential inventory. */
+  const inventory = combineInventory(feedListings);
 
-  // Searching intentionally spans the whole verified feed, never just featured inventory.
-  const items = searching ? filterListings(listings, search) : browseItems;
+  const cities = deriveCities(inventory);
+
+  /**
+   * The featured view shows the whole published inventory: the curated
+   * commercial records plus the verified residential set.
+   */
+  const browseItems =
+    tab === "commercial"
+      ? COMMERCIAL_LISTINGS
+      : tab === "residential"
+        ? featured
+        : combineInventory(featured);
+
+  // Searching spans the whole published inventory, never just featured records.
+  const items = searching ? filterListings(inventory, search) : browseItems;
 
   const rawPage = Number(params.get("page") ?? "1");
-  const page =
-    Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
+  const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
   const visible = items.slice(0, page * PAGE_SIZE);
 
-  const feedEmpty =
-    !loading && !error && listings.length === 0 && featured.length === 0;
+  const feedEmpty = !loading && !error && feedListings.length === 0 && featured.length === 0;
+
+  /** The Commercial tab reads curated records, so it never waits on the MLS request. */
+  const feedLoading = tab === "commercial" && !searching ? false : loading;
+  const feedError = tab === "commercial" && !searching ? false : error;
 
   const updateSearch = (patch: Partial<PropertySearchState>) => {
     const next = applySearchToParams(params, { ...search, ...patch });
@@ -96,8 +107,8 @@ export default function ListingsPage() {
     : tab === "commercial"
       ? "Commercial, flex and investment space represented by our own team."
       : tab === "residential"
-        ? "Homes our own agents represent, pulled from the MLS as they come on."
-        : "Active residential listings our agents represent, pulled from the MLS.";
+        ? "Live residential inventory from the MLS, updated as homes come on the market across Central New York."
+        : "Commercial property from our own desk plus the residential listings our agents represent.";
 
   const emptyTitle = searching
     ? feedEmpty
@@ -116,7 +127,7 @@ export default function ListingsPage() {
       ? `The MLS feed has nothing published right now. Search the full Central New York MLS, or call ${CONTACT.phoneDisplay} and we will tell you what is available today.`
       : `Try a different city, ZIP code or MLS number, or loosen the filters. Only listings our brokerage publishes appear here, so some homes for sale will not show up.`
     : tab === "commercial"
-      ? `Our commercial desk has nothing active on the MLS this moment. Call ${CONTACT.phoneDisplay} and we will tell you what is coming available.`
+      ? `Our commercial desk has nothing on the page this moment. Call ${CONTACT.phoneDisplay} and we will tell you what is coming available.`
       : `We publish only properties our own agents represent, so nothing unrelated shows up here. Search the full Central New York MLS, or call ${CONTACT.phoneDisplay} and we will tell you what is available today.`;
 
   useEffect(() => {
@@ -146,46 +157,36 @@ export default function ListingsPage() {
         image="https://storage.helloreaddy.io/project_files/a843699e-03de-4bca-9808-014378623771/31935110-97ae-42d4-be16-00058e7bfa60_compressed_500-N-Peterboro_.webp"
       />
 
-      <ListingsSearchPanel
-        search={search}
-        cities={cities}
-        active={searching}
-        resultCount={items.length}
-        loading={loading}
-        onChange={updateSearch}
-        onSearch={handleSearch}
-        onClear={clearSearch}
-      />
+      {!residentialTab && (
+        <ListingsSearchPanel
+          search={search}
+          cities={cities}
+          active={searching}
+          resultCount={items.length}
+          loading={feedLoading}
+          onChange={updateSearch}
+          onSearch={handleSearch}
+          onClear={clearSearch}
+        />
+      )}
 
       <section className="bg-background-50 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14">
-          <div
-            data-reveal
-            className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8"
-          >
+          <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
             <div>
               <h2 className="font-heading font-extrabold text-3xl md:text-5xl tracking-[-0.035em] text-foreground-950">
                 {heading}
               </h2>
               <p className="mt-3 text-foreground-700">{blurb}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                to="/admin/listings"
-                className="group inline-flex items-center gap-2 rounded-full border border-background-300 bg-background-100 hover:bg-background-200 text-foreground-800 font-semibold text-xs px-4 py-3 whitespace-nowrap cursor-pointer transition-all"
-              >
-                <i className="ri-settings-4-line text-primary-500 text-sm" />
-                Manage Listings
-              </Link>
-              <a
-                href={CONTACT.phoneHref}
-                className="group inline-flex items-center gap-3 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-all"
-              >
-                <i className="ri-phone-fill text-primary-400" />
-                Ask about availability
-                <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
+            <a
+              href={CONTACT.phoneHref}
+              className="group inline-flex items-center gap-3 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-all"
+            >
+              <i className="ri-phone-fill text-primary-400" />
+              Ask about availability
+              <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
 
           <div data-reveal className="flex flex-wrap items-center gap-2 mb-10">
@@ -215,15 +216,19 @@ export default function ListingsPage() {
               })
             )}
             <span className="ml-auto text-[11px] uppercase tracking-[0.18em] text-foreground-500 font-label">
-              {loading
-                ? "Loading properties"
-                : `${items.length} ${items.length === 1 ? "Property" : "Properties"}`}
+              {residentialTab
+                ? "Live MLS inventory"
+                : feedLoading
+                  ? "Loading properties"
+                  : `${items.length} ${items.length === 1 ? "Property" : "Properties"}`}
             </span>
           </div>
 
-          {loading ? (
+          {residentialTab ? (
+            <IdxResidentialWidget />
+          ) : feedLoading ? (
             <ListingFeedSkeleton count={6} />
-          ) : error ? (
+          ) : feedError ? (
             <ListingFeedFallback
               onRetry={reload}
               title="We could not load the live feed"
@@ -264,11 +269,7 @@ export default function ListingsPage() {
         </div>
       </section>
 
-      <CTABand
-        variant="red"
-        eyebrow="Off market"
-        title="Looking for something not listed here?"
-      />
+      <CTABand variant="red" eyebrow="Off market" title="Looking for something not listed here?" />
     </div>
   );
 }

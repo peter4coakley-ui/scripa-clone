@@ -30,7 +30,7 @@ export default function VideosPage() {
       activeCategory === "All films"
         ? VIDEOS
         : VIDEOS.filter((item) => item.category === activeCategory),
-    [activeCategory],
+    [activeCategory]
   );
 
   const openIndex = filtered.findIndex((item) => item.id === openId);
@@ -38,8 +38,7 @@ export default function VideosPage() {
 
   const step = (direction: number) => {
     if (openIndex < 0) return;
-    const nextIndex =
-      (openIndex + direction + filtered.length) % filtered.length;
+    const nextIndex = (openIndex + direction + filtered.length) % filtered.length;
     setOpenId(filtered[nextIndex].id);
   };
 
@@ -63,8 +62,8 @@ export default function VideosPage() {
             </h1>
             <div className="lg:col-span-4">
               <p className="text-background-200 text-base md:text-lg leading-relaxed max-w-sm">
-                Listing tours, market reads, and the people behind the deals.
-                Shot on location across Central New York.
+                Listing tours, market reads, and the people behind the deals. Shot on
+                location across Central New York.
               </p>
               <a
                 href="#film-library"
@@ -136,12 +135,9 @@ export default function VideosPage() {
                 <span className="text-primary-500">the portfolio.</span>
               </h2>
             </div>
-            <p
-              data-reveal
-              className="text-foreground-600 max-w-xs leading-relaxed"
-            >
-              Tours, market briefs, and quick introductions. Everything is under
-              five minutes.
+            <p data-reveal className="text-foreground-600 max-w-xs leading-relaxed">
+              Tours, market briefs, and quick introductions. Everything is under five
+              minutes.
             </p>
           </div>
 
@@ -181,8 +177,7 @@ export default function VideosPage() {
                 No films in this category yet
               </h3>
               <p className="mt-2 text-foreground-700 max-w-md mx-auto">
-                We are shooting new footage now. Check back soon or pick another
-                category.
+                We are shooting new footage now. Check back soon or pick another category.
               </p>
             </div>
           )}

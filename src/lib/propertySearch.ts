@@ -49,11 +49,7 @@ export const MAX_PRICE_OPTIONS: { label: string; value: string }[] = [
 export const BED_OPTIONS = ["1", "2", "3", "4", "5"];
 export const BATH_OPTIONS = ["1", "2", "3", "4"];
 
-const readValue = (
-  params: URLSearchParams,
-  key: string,
-  fallback: string,
-): string => {
+const readValue = (params: URLSearchParams, key: string, fallback: string): string => {
   const raw = params.get(key);
   return raw && raw.trim() !== "" ? raw.trim() : fallback;
 };
@@ -74,10 +70,7 @@ export function parseSearchState(params: URLSearchParams): PropertySearchState {
     maxPrice: readValue(params, "maxPrice", ""),
     beds: readValue(params, "beds", "any"),
     baths: readValue(params, "baths", "any"),
-    sort:
-      sort === "price-asc" || sort === "price-desc"
-        ? (sort as SearchSort)
-        : "relevance",
+    sort: sort === "price-asc" || sort === "price-desc" ? (sort as SearchSort) : "relevance",
   };
 }
 
@@ -178,8 +171,7 @@ export function filterListings(
   const filtered = listings.filter((listing) => {
     if (!matchesQuery(listing, state.q)) return false;
 
-    if (state.city !== "all" && normalizeText(cityOf(listing)) !== cityKey)
-      return false;
+    if (state.city !== "all" && normalizeText(cityOf(listing)) !== cityKey) return false;
 
     if (
       state.category !== "all" &&

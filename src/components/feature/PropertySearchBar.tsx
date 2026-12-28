@@ -45,10 +45,7 @@ export default function PropertySearchBar({
         onSubmit={submit}
         className="flex w-full items-center gap-2 rounded-full border border-background-300 bg-background-50 py-1.5 pl-4 pr-1.5 box-border transition-all focus-within:border-primary-400 focus-within:ring-4 focus-within:ring-primary-500/10"
       >
-        <i
-          className="ri-search-line shrink-0 text-lg text-foreground-500"
-          aria-hidden="true"
-        />
+        <i className="ri-search-line shrink-0 text-lg text-foreground-500" aria-hidden="true" />
         <label htmlFor="listing-property-search" className="sr-only">
           {LABEL}
         </label>
@@ -61,7 +58,7 @@ export default function PropertySearchBar({
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={PLACEHOLDER}
-          className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-foreground-950 outline-none placeholder:text-foreground-500"
+          className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-foreground-950 outline-none placeholder:text-foreground-500 sm:text-[15px]"
         />
         {value !== "" && (
           <button
@@ -77,10 +74,7 @@ export default function PropertySearchBar({
           type="submit"
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary-500 px-5 py-2.5 text-sm font-semibold text-background-50 transition-colors hover:bg-primary-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/30 cursor-pointer"
         >
-          <i
-            className="ri-search-line text-base md:hidden"
-            aria-hidden="true"
-          />
+          <i className="ri-search-line text-base md:hidden" aria-hidden="true" />
           <span className="hidden md:inline">Search</span>
           <span className="sr-only md:hidden">Search properties</span>
         </button>
@@ -91,7 +85,7 @@ export default function PropertySearchBar({
   return (
     <form role="search" onSubmit={submit} className="w-full">
       <div className="rounded-full bg-foreground-950/35 p-2 ring-1 ring-background-50/20 backdrop-blur-md shadow-[0_30px_70px_-35px_rgba(0,0,0,0.85)] md:p-2.5 box-border">
-        <div className="flex items-center gap-2 rounded-full bg-background-50 py-1.5 pl-5 pr-1.5 box-border md:pl-7 md:py-2 md:pr-2">
+        <div className="flex items-center gap-2 rounded-full bg-background-50 py-1.5 pl-4 pr-1.5 box-border sm:pl-5 md:pl-7 md:py-2 md:pr-2">
           <label htmlFor="hero-property-search" className="sr-only">
             {LABEL}
           </label>
@@ -109,12 +103,10 @@ export default function PropertySearchBar({
           <button
             type="submit"
             aria-label="Search properties"
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-500 text-background-50 transition-colors hover:bg-primary-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/40 cursor-pointer md:h-auto md:w-auto md:gap-2 md:px-7 md:py-4"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-500 text-background-50 transition-colors hover:bg-primary-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-500/40 cursor-pointer sm:h-12 sm:w-12 md:h-auto md:w-auto md:gap-2 md:px-7 md:py-4"
           >
             <i className="ri-search-line text-xl" aria-hidden="true" />
-            <span className="hidden text-[15px] font-semibold md:inline">
-              Search
-            </span>
+            <span className="hidden text-[15px] font-semibold md:inline">Search</span>
           </button>
         </div>
       </div>

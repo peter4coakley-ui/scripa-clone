@@ -9,19 +9,13 @@ import { CONTACT, RESOURCE_LINKS } from "@/mocks/site";
 const GROUPS = ["Buy & Sell", "Live Local", "Watch"] as const;
 
 const GROUP_NOTES: Record<string, string> = {
-  "Buy & Sell":
-    "The paperwork, the numbers, the order of events. Read before you list or offer.",
-  "Live Local":
-    "Where the streets, schools and commutes actually land. Start with the map.",
-  Watch:
-    "Property tours and market reads, filmed on site. Better than a slideshow.",
+  "Buy & Sell": "The paperwork, the numbers, the order of events. Read before you list or offer.",
+  "Live Local": "Where the streets, schools and commutes actually land. Start with the map.",
+  Watch: "Property tours and market reads, filmed on site. Better than a slideshow.",
 };
 
 function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 export default function ResourcesPage() {
@@ -68,16 +62,12 @@ export default function ResourcesPage() {
 
             return (
               <div key={group} id={slugify(group)} className="scroll-mt-28">
-                <div
-                  data-reveal
-                  className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-9"
-                >
+                <div data-reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-9">
                   <div>
                     <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-4">
                       <span className="tabular-nums">0{groupIndex + 1}</span>
                       <span className="w-8 h-px bg-foreground-300" />
-                      {items.length}{" "}
-                      {items.length === 1 ? "resource" : "resources"}
+                      {items.length} {items.length === 1 ? "resource" : "resources"}
                     </div>
                     <h2 className="font-heading font-extrabold text-3xl md:text-5xl tracking-[-0.035em] text-foreground-950">
                       {group}
@@ -154,11 +144,7 @@ export default function ResourcesPage() {
         </section>
       )}
 
-      <CTABand
-        variant="red"
-        eyebrow="Local knowledge"
-        title="Twenty five years in this market."
-      />
+      <CTABand variant="red" eyebrow="Local knowledge" title="Twenty five years in this market." />
     </div>
   );
 }

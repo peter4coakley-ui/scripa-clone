@@ -40,9 +40,7 @@ export default function ReviewsPage() {
               </p>
               <div className="mt-7 pt-5 border-t border-background-300 flex items-end justify-between gap-4">
                 <div>
-                  <div className="font-heading font-bold text-foreground-950">
-                    {t.name}
-                  </div>
+                  <div className="font-heading font-bold text-foreground-950">{t.name}</div>
                   <div className="text-sm text-foreground-600">{t.role}</div>
                 </div>
                 <div className="flex items-center gap-1 text-primary-500 shrink-0">
@@ -56,11 +54,7 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      <CTABand
-        variant="red"
-        eyebrow="Your turn"
-        title="Ready to be the next success story?"
-      />
+      <CTABand variant="red" eyebrow="Your turn" title="Ready to be the next success story?" />
     </div>
   );
 }

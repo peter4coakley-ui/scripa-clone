@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { TEAM, TEAM_BIO_PLACEHOLDER } from "@/mocks/team";
 
-export default function TeamGrid({ showBio = true }: { showBio?: boolean }) {
+interface TeamGridProps {
+  showBio?: boolean;
+}
+
+export default function TeamGrid({ showBio = true }: TeamGridProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
       {TEAM.map((m, i) => (
         <Link
           key={m.slug}
@@ -35,19 +39,19 @@ export default function TeamGrid({ showBio = true }: { showBio?: boolean }) {
               <i className="ri-arrow-right-up-line" />
             </span>
           </div>
-          <div className="p-5">
-            <h3 className="font-heading font-bold text-base text-foreground-950 leading-tight">
+          <div className="p-4 sm:p-5">
+            <h3 className="font-heading font-bold text-sm leading-tight text-foreground-950 sm:text-base">
               {m.name}
             </h3>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-primary-500 font-label">
+            <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-primary-500 font-label sm:text-[11px] sm:tracking-[0.18em]">
               {m.role}
             </p>
             {showBio ? (
-              <p className="mt-3 text-sm text-foreground-600 leading-relaxed">
+              <p className="mt-3 hidden text-sm text-foreground-600 leading-relaxed sm:block">
                 {TEAM_BIO_PLACEHOLDER}
               </p>
             ) : null}
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-foreground-950 font-label group-hover:text-primary-500 transition-colors">
+            <span className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-foreground-950 font-label group-hover:text-primary-500 transition-colors sm:mt-4 sm:text-[11px] sm:tracking-[0.18em]">
               View profile
               <i className="ri-arrow-right-line transition-transform group-hover:translate-x-1" />
             </span>

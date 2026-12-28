@@ -1,50 +1,13 @@
 import useFormSubmit from "@/hooks/useFormSubmit";
-import {
-  FieldLabel,
-  Honeypot,
-  SelectInput,
-  TextArea,
-  TextInput,
-} from "@/components/base/Field";
-import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
+import { FieldLabel, Honeypot, SelectInput, TextArea, TextInput } from "@/components/base/Field";
 
 interface ListingInfoRequestProps {
   propertyName: string;
   propertyArea: string;
 }
 
-export default function ListingInfoRequest({
-  propertyName,
-  propertyArea,
-}: ListingInfoRequestProps) {
-  const { status, errorMsg, submit } = useFormSubmit(
-    "https://readdy.ai/api/form/dbvjbrdi2vh805afsc5g",
-    (data) => {
-      const name = String(data.get("name") ?? "").trim();
-      const nameParts = name.split(/\s+/);
-      trackFormSubmission({
-        formId: "listing-inquiry",
-        formName: "Listing Info Request",
-        standard: {
-          first_name: nameParts[0] ?? "",
-          last_name: nameParts.slice(1).join(" ") || name,
-          email: String(data.get("email") ?? ""),
-          phone: String(data.get("phone") ?? ""),
-          calendar_notes: String(data.get("message") ?? ""),
-        },
-        custom: {
-          [CUSTOM_FIELDS.property]: {
-            value: String(data.get("property") ?? ""),
-            label: "Property",
-          },
-          [CUSTOM_FIELDS.interest]: {
-            value: String(data.get("interest") ?? ""),
-            label: "Interest",
-          },
-        },
-      });
-    },
-  );
+export default function ListingInfoRequest({ propertyName, propertyArea }: ListingInfoRequestProps) {
+  const { status, errorMsg, submit } = useFormSubmit("https://readdy.ai/api/form/dbvjbrdi2vh805afsc5g");
 
   return (
     <form
@@ -54,11 +17,7 @@ export default function ListingInfoRequest({
       className="bg-background-50 rounded-[28px] border border-background-300 p-6 md:p-8 w-full box-border"
     >
       <Honeypot fieldId="listing_website_alt" />
-      <input
-        type="hidden"
-        name="property"
-        value={`${propertyName}, ${propertyArea}`}
-      />
+      <input type="hidden" name="property" value={`${propertyName}, ${propertyArea}`} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="min-w-0">
@@ -92,11 +51,7 @@ export default function ListingInfoRequest({
         </div>
         <div className="min-w-0">
           <FieldLabel htmlFor="listing-interest">What do you need</FieldLabel>
-          <SelectInput
-            id="listing-interest"
-            name="interest"
-            defaultValue="Everything available"
-          >
+          <SelectInput id="listing-interest" name="interest" defaultValue="Everything available">
             <option value="Everything available">Everything available</option>
             <option value="Current pricing">Current pricing</option>
             <option value="Plans and dimensions">Plans and dimensions</option>
@@ -123,8 +78,7 @@ export default function ListingInfoRequest({
       >
         {status === "submitting" ? (
           <>
-            <i className="ri-loader-4-line animate-spin" aria-hidden="true" />{" "}
-            Sending
+            <i className="ri-loader-4-line animate-spin" aria-hidden="true" /> Sending
           </>
         ) : (
           <>
@@ -142,10 +96,7 @@ export default function ListingInfoRequest({
 
       {status === "success" && (
         <div className="mt-5 rounded-2xl bg-foreground-950 text-background-50 px-4 py-3 text-sm flex items-center gap-3">
-          <i
-            className="ri-checkbox-circle-fill text-primary-400"
-            aria-hidden="true"
-          />
+          <i className="ri-checkbox-circle-fill text-primary-400" aria-hidden="true" />
           Got it. We will send the information over shortly.
         </div>
       )}

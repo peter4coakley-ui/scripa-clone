@@ -1,37 +1,13 @@
 import { FormEvent, useRef, useState } from "react";
 import useFormSubmit from "@/hooks/useFormSubmit";
 import { Honeypot } from "@/components/base/Field";
-import { trackFormSubmission, CUSTOM_FIELDS } from "@/lib/tracking";
 
 const CONSENT_STATEMENT =
   "I agree to receive marketing emails, market updates and listing alerts from The Scripa Group. I understand I can unsubscribe at any time.";
 
 export default function NewsletterSignup() {
   const { status, errorMsg, submit } = useFormSubmit(
-    "https://readdy.ai/api/form/davj4dmoc082o2i1k0r0",
-    (data) => {
-      trackFormSubmission({
-        formId: "newsletter-signup",
-        formName: "Newsletter Signup",
-        standard: {
-          email: String(data.get("email") ?? ""),
-        },
-        custom: {
-          [CUSTOM_FIELDS.consentTimestamp]: {
-            value: String(data.get("consent_timestamp") ?? ""),
-            label: "Consent Timestamp",
-          },
-          [CUSTOM_FIELDS.consentStatement]: {
-            value: String(data.get("consent_statement") ?? ""),
-            label: "Consent Statement",
-          },
-          [CUSTOM_FIELDS.marketingConsent]: {
-            value: data.get("marketing_consent") ? "yes" : "",
-            label: "Marketing Consent",
-          },
-        },
-      });
-    },
+    "https://readdy.ai/api/form/davj4dmoc082o2i1k0r0"
   );
   const [consented, setConsented] = useState(false);
   const [showConsentError, setShowConsentError] = useState(false);
@@ -63,8 +39,8 @@ export default function NewsletterSignup() {
               Market insights, straight to your inbox.
             </h3>
             <p className="mt-3 max-w-md text-sm text-foreground-700 leading-relaxed">
-              Occasional updates on new listings, local market moves and Central
-              New York real estate. No spam, unsubscribe anytime.
+              Occasional updates on new listings, local market moves and Central New York
+              real estate. No spam, unsubscribe anytime.
             </p>
           </div>
 
@@ -76,17 +52,8 @@ export default function NewsletterSignup() {
               noValidate
             >
               <Honeypot fieldId="newsletter_website_alt" />
-              <input
-                ref={stampRef}
-                type="hidden"
-                name="consent_timestamp"
-                defaultValue=""
-              />
-              <input
-                type="hidden"
-                name="consent_statement"
-                value={CONSENT_STATEMENT}
-              />
+              <input ref={stampRef} type="hidden" name="consent_timestamp" defaultValue="" />
+              <input type="hidden" name="consent_statement" value={CONSENT_STATEMENT} />
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <label htmlFor="newsletter-email" className="sr-only">
@@ -99,12 +66,12 @@ export default function NewsletterSignup() {
                   required
                   placeholder="you@email.com"
                   autoComplete="email"
-                  className="flex-1 w-full rounded-full bg-background-50 border border-background-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none px-5 py-4 text-sm text-foreground-950 placeholder:text-foreground-400 transition-all"
+                  className="flex-1 w-full rounded-full bg-background-50 border border-background-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none px-5 py-4 text-base text-foreground-950 placeholder:text-foreground-400 transition-all sm:text-sm"
                 />
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-primary-500 hover:bg-primary-600 text-background-50 font-semibold text-sm px-7 py-4 whitespace-nowrap cursor-pointer transition-all disabled:opacity-60"
+                  className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary-500 hover:bg-primary-600 text-background-50 font-semibold text-sm px-7 py-4 whitespace-nowrap cursor-pointer transition-all disabled:opacity-60 sm:w-auto"
                 >
                   {status === "submitting" ? (
                     <>
@@ -147,8 +114,7 @@ export default function NewsletterSignup() {
               {showConsentError && (
                 <p className="mt-3 text-xs text-primary-700 flex items-center gap-2">
                   <i className="ri-error-warning-line" />
-                  Please tick the box to confirm you would like to receive
-                  marketing emails.
+                  Please tick the box to confirm you would like to receive marketing emails.
                 </p>
               )}
 

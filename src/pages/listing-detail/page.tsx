@@ -9,6 +9,7 @@ import ListingGallery from "@/pages/listing-detail/components/ListingGallery";
 import ListingOverview from "@/pages/listing-detail/components/ListingOverview";
 import ListingMoreInfo from "@/pages/listing-detail/components/ListingMoreInfo";
 import { LISTINGS } from "@/mocks/listings";
+import { combineInventory } from "@/lib/listingSources";
 import { listingTitle } from "@/lib/listing";
 import { loadListingPhotos } from "@/lib/idx";
 
@@ -17,8 +18,8 @@ export default function ListingDetailPage() {
   const ref = useScrollReveal<HTMLDivElement>();
   const { listings, loading } = useIdxListings();
 
-  const live = listings.find((l) => l.id === id);
-  const listing = live ?? LISTINGS.find((l) => l.id === id);
+  const inventory = combineInventory(listings);
+  const listing = inventory.find((l) => l.id === id) ?? LISTINGS.find((l) => l.id === id);
 
   const [photos, setPhotos] = useState<string[]>([]);
   const photoSource = listing?.detailPath ?? "";
@@ -76,8 +77,8 @@ export default function ListingDetailPage() {
             This property is no longer on the page.
           </h1>
           <p className="mt-6 text-foreground-700 leading-relaxed">
-            It may have closed or come off the market. Browse what is active
-            now, or call the office and we will tell you what is moving.
+            It may have closed or come off the market. Browse what is active now, or call the
+            office and we will tell you what is moving.
           </p>
           <Link
             to="/listings"
@@ -91,19 +92,15 @@ export default function ListingDetailPage() {
     );
   }
 
-  const pool = listings.length > 0 ? listings : LISTINGS;
-  const related = pool
-    .filter((l) => l.id !== listing.id && !l.comingSoon)
-    .slice(0, 3);
+  const pool = inventory.length > 0 ? inventory : LISTINGS;
+  const others = pool.filter((l) => l.id !== listing.id && !l.comingSoon);
+  const sameType = others.filter((l) => l.category === listing.category);
+  const related = (sameType.length > 0 ? sameType : others).slice(0, 3);
 
   return (
     <div ref={ref}>
       <ListingDetailHero listing={listing} />
-      <ListingGallery
-        photos={photos}
-        name={listingTitle(listing)}
-        area={listing.area}
-      />
+      <ListingGallery photos={photos} name={listingTitle(listing)} area={listing.area} />
       <ListingOverview listing={listing} />
       <ListingMoreInfo listing={listing} />
 

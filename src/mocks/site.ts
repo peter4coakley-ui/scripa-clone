@@ -1,5 +1,5 @@
 export const CONTACT = {
-  brand: "The Scripa Group",
+  brand: "Scripa Group LLC",
   phoneDisplay: "(315) 452-1200",
   phoneHref: "tel:+13154521200",
   addressLine1: "5771 Miller Road",
@@ -10,12 +10,6 @@ export const CONTACT = {
   email: "info@scripagroup.com",
   statusLabel: "BREWERTON NY - OPEN",
 };
-
-/**
- * Authorized IDX Broker showcase site for this brokerage. Used only as the
- * explicit escape hatch to full MLS inventory, never as the site's own search.
- */
-export const MLS_SHOWCASE_URL = "https://scripagroup.idxbroker.com/";
 
 export const SERVICE_NAV = [
   { label: "Commercial Services", to: "/commercial-services" },
@@ -30,56 +24,49 @@ export const RESOURCE_LINKS = [
     to: "/listings",
     group: "Buy & Sell",
     icon: "ri-home-4-line",
-    description:
-      "Every active commercial and residential property we represent, updated as they come on.",
+    description: "Every active commercial and residential property we represent, updated as they come on.",
   },
   {
     label: "Buyer Guide",
     to: "/buyer-guide",
     group: "Buy & Sell",
     icon: "ri-key-2-line",
-    description:
-      "What to check, what to ask, and how an offer actually moves from signed to closed.",
+    description: "What to check, what to ask, and how an offer actually moves from signed to closed.",
   },
   {
     label: "Seller Guide",
     to: "/seller-guide",
     group: "Buy & Sell",
     icon: "ri-price-tag-3-line",
-    description:
-      "Pricing, prep, showings and timing, laid out in the order they happen.",
+    description: "Pricing, prep, showings and timing, laid out in the order they happen.",
   },
   {
     label: "Neighborhoods",
     to: "/neighborhoods",
     group: "Live Local",
     icon: "ri-map-pin-2-line",
-    description:
-      "A street level look at Brewerton, Cicero, Clay and the towns around Syracuse.",
+    description: "A street level look at Brewerton, Cicero, Clay and the towns around Syracuse.",
   },
   {
     label: "Relocation to Syracuse",
     to: "/relocation",
     group: "Live Local",
     icon: "ri-truck-line",
-    description:
-      "Moving here from out of state or out of country? Start with this one.",
+    description: "Moving here from out of state or out of country? Start with this one.",
   },
   {
     label: "Property Films",
     to: "/videos",
     group: "Watch",
     icon: "ri-film-line",
-    description:
-      "Listing tours, market updates and team stories, shot on site and worth a watch.",
+    description: "Listing tours, market updates and team stories, shot on site and worth a watch.",
   },
   {
     label: "Contact Us",
     to: "/contact",
     group: "Talk",
     icon: "ri-mail-line",
-    description:
-      "Call, email or stop by the Miller Road office. A person answers, not a bot.",
+    description: "Call, email or stop by the Miller Road office. A person answers, not a bot.",
   },
 ];
 
@@ -90,7 +77,7 @@ export const ABOUT_NAV = [
 ];
 
 export const LISTING_NAV = [
-  { label: "All Listings", to: "/listings" },
+  { label: "Featured Listings", to: "/listings" },
   { label: "Commercial", to: "/listings?type=commercial" },
   { label: "Residential", to: "/listings?type=residential" },
 ];
@@ -107,6 +94,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_SERVICES = [
   { label: "Commercial Services", to: "/commercial-services" },
+  { label: "Industrial & Warehouse Space", to: "/industrial-warehouse-space-central-new-york" },
   { label: "Residential Services", to: "/residential-services" },
   { label: "Property Management", to: "/property-management" },
   { label: "Development & Advisory", to: "/development-advisory" },
@@ -134,5 +122,4 @@ export const TRUST_PILLS = [
   "25+ YEARS EXPERIENCE",
   "SALES + LEASING",
   "PROPERTY MANAGEMENT",
-  "BREWERTON NY",
 ];

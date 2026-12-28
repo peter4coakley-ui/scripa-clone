@@ -7,31 +7,19 @@ export default function ListingOverview({ listing }: { listing: Listing }) {
   const ref = useScrollReveal<HTMLElement>();
   const name = listingTitle(listing);
 
-  const isAvailable = listing.specs.some(
-    (s) => s.toLowerCase() === "available",
-  );
+  const isAvailable = listing.specs.some((s) => s.toLowerCase() === "available");
   const propertyType =
-    listing.specs.filter((s) => s.toLowerCase() !== "available").join(", ") ||
-    "On request";
+    listing.specs.filter((s) => s.toLowerCase() !== "available").join(", ") || "On request";
 
   const rows = [
     { label: "Category", value: listing.category },
     { label: "Property type", value: propertyType },
     { label: "Location", value: listing.area },
-    {
-      label: "Status",
-      value: listing.status ?? (isAvailable ? "Available" : "On request"),
-    },
+    { label: "Status", value: listing.status ?? (isAvailable ? "Available" : "On request") },
     { label: "Price", value: listing.priceLabel ?? "On request" },
-    ...(listing.mlsNumber
-      ? [{ label: "MLS number", value: listing.mlsNumber }]
-      : []),
-    ...(listing.listingAgent
-      ? [{ label: "Listing agent", value: listing.listingAgent }]
-      : []),
-    ...(listing.officeName
-      ? [{ label: "Listing office", value: listing.officeName }]
-      : []),
+    ...(listing.mlsNumber ? [{ label: "MLS number", value: listing.mlsNumber }] : []),
+    ...(listing.listingAgent ? [{ label: "Listing agent", value: listing.listingAgent }] : []),
+    ...(listing.officeName ? [{ label: "Listing office", value: listing.officeName }] : []),
     { label: "Property file", value: "Available on request" },
   ];
 
@@ -61,10 +49,7 @@ export default function ListingOverview({ listing }: { listing: Listing }) {
 
             <div data-reveal className="mt-6 space-y-4">
               {paragraphs.map((text) => (
-                <p
-                  key={text}
-                  className="text-base md:text-lg text-foreground-700 leading-relaxed"
-                >
+                <p key={text} className="text-base md:text-lg text-foreground-700 leading-relaxed">
                   {text}
                 </p>
               ))}
@@ -90,8 +75,7 @@ export default function ListingOverview({ listing }: { listing: Listing }) {
                 ))}
               </dl>
               <p className="mt-4 text-xs text-foreground-500">
-                Figures are confirmed in writing by the listing team before any
-                offer or lease.
+                Figures are confirmed in writing by the listing team before any offer or lease.
               </p>
             </div>
 
@@ -147,10 +131,7 @@ export default function ListingOverview({ listing }: { listing: Listing }) {
                   className="group inline-flex items-center justify-between gap-3 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-5 py-4 whitespace-nowrap cursor-pointer transition-all"
                 >
                   <span className="flex items-center gap-3">
-                    <i
-                      className="ri-phone-fill text-primary-400"
-                      aria-hidden="true"
-                    />
+                    <i className="ri-phone-fill text-primary-400" aria-hidden="true" />
                     Call {CONTACT.phoneDisplay}
                   </span>
                   <i

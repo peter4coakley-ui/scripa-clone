@@ -1,64 +1,21 @@
-import { useMemo } from "react";
 import useScrollReveal from "@/hooks/useScrollReveal";
-import useIdxListings from "@/hooks/useIdxListings";
-import ListingGrid, { ListingsLink } from "@/components/feature/ListingGrid";
-import {
-  ListingFeedFallback,
-  ListingFeedSkeleton,
-} from "@/components/feature/ListingFeedState";
-import {
-  DEFAULT_FILTERS,
-  isFiltered as hasFilters,
-  type PropertyFilters,
-} from "@/lib/propertyFilters";
+import { ListingsLink } from "@/components/feature/ListingGrid";
+import IdxResidentialShowcase from "@/components/feature/IdxResidentialShowcase";
 import { CONTACT } from "@/mocks/site";
 
-interface ListingsSectionProps {
-  filters?: PropertyFilters;
-}
-
-export default function ListingsSection({
-  filters = DEFAULT_FILTERS,
-}: ListingsSectionProps) {
+/**
+ * Homepage "Property worth looking at" section.
+ *
+ * The property cards are the official IDX Broker residential showcase, mounted
+ * directly in the page through the same shared component the Residential
+ * Listings page uses. No iframe, no separate document, one instance per tab.
+ * The eyebrow, headline, browse link and closing phone row are unchanged.
+ */
+export default function ListingsSection() {
   const ref = useScrollReveal<HTMLElement>();
-  const { listings, featured, loading, isEmpty, reload } = useIdxListings();
-
-  const isFiltered = hasFilters(filters);
-
-  /**
-   * Featured inventory is the verified residential set. A commercial filter
-   * narrows the full verified set instead, so no unrelated MLS stock appears.
-   */
-  const pool = useMemo(
-    () =>
-      filters.type === "Commercial"
-        ? listings.filter((listing) => listing.category === "Commercial")
-        : featured,
-    [filters.type, listings, featured],
-  );
-
-  const results = useMemo(() => {
-    const keyword = filters.keyword.trim().toLowerCase();
-    return pool.filter((l) => {
-      const matchType = filters.type === "all" || l.category === filters.type;
-      const matchLocation =
-        filters.location === "all" || l.area === filters.location;
-      const matchKeyword =
-        keyword === "" ||
-        [l.category, l.area, ...l.specs]
-          .join(" ")
-          .toLowerCase()
-          .includes(keyword);
-      return matchType && matchLocation && matchKeyword;
-    });
-  }, [filters, pool]);
 
   return (
-    <section
-      id="listings"
-      ref={ref}
-      className="bg-background-100 py-20 md:py-28 scroll-mt-24"
-    >
+    <section id="listings" ref={ref} className="bg-background-100 py-20 md:py-28 scroll-mt-24">
       <div className="px-6 md:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
@@ -77,84 +34,27 @@ export default function ListingsSection({
               <br />
               <span className="text-primary-500">looking at.</span>
             </h2>
+            <p data-reveal className="mt-5 max-w-xl text-foreground-700">
+              Live residential inventory from the MLS, updated as homes come on the market
+              across Central New York.
+            </p>
           </div>
           <div data-reveal>
             <ListingsLink label="Browse all listings" />
           </div>
         </div>
 
-        {isFiltered && (
-          <div
-            data-reveal
-            className="mb-8 flex flex-wrap items-center gap-2 text-sm text-foreground-700"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full bg-background-50 border border-background-200 px-4 py-2">
-              <i className="ri-filter-3-line text-primary-500" />
-              <strong className="font-semibold text-foreground-950">
-                {results.length}
-              </strong>
-              {results.length === 1 ? "match" : "matches"}
-            </span>
-            {filters.type !== "all" && (
-              <span className="rounded-full bg-secondary-100 text-secondary-900 px-4 py-2">
-                {filters.type}
-              </span>
-            )}
-            {filters.location !== "all" && (
-              <span className="rounded-full bg-secondary-100 text-secondary-900 px-4 py-2">
-                {filters.location}
-              </span>
-            )}
-            {filters.keyword.trim() !== "" && (
-              <span className="rounded-full bg-secondary-100 text-secondary-900 px-4 py-2">
-                {filters.keyword}
-              </span>
-            )}
-          </div>
-        )}
-
-        {loading ? (
-          <ListingFeedSkeleton />
-        ) : isEmpty ? (
-          <ListingFeedFallback
-            onRetry={reload}
-            title="No active listings right now"
-            message="We publish only properties our own agents represent, so nothing unrelated shows up here. Search the full Central New York MLS, or call the office and we will tell you what is available today."
-          />
-        ) : results.length > 0 ? (
-          <ListingGrid items={results} />
-        ) : (
-          <div
-            data-reveal
-            className="rounded-[28px] border border-background-200 bg-background-50 px-6 py-16 text-center"
-          >
-            <span className="mx-auto w-14 h-14 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center">
-              <i className="ri-search-eye-line text-2xl" />
-            </span>
-            <h3 className="mt-5 font-heading font-bold text-2xl text-foreground-950 tracking-[-0.01em]">
-              No matches right now
-            </h3>
-            <p className="mt-2 text-foreground-700 max-w-md mx-auto">
-              New inventory lands often. Tell us what you are after and we will
-              watch the market for you.
-            </p>
-            <a
-              href={CONTACT.phoneHref}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground-950 hover:bg-foreground-800 text-background-50 font-semibold text-sm px-6 py-3.5 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <i className="ri-phone-fill text-primary-400" />
-              Call {CONTACT.phoneDisplay}
-            </a>
-          </div>
-        )}
+        {/* No data-reveal here: the widget must boot in a visible container so
+            it can measure its own width and paint correctly. */}
+        <div>
+          <IdxResidentialShowcase />
+        </div>
 
         <div
           data-reveal
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <p className="text-foreground-600 text-sm">
-            Want something specific?
-          </p>
+          <p className="text-foreground-600 text-sm">Want something specific?</p>
           <a
             href={CONTACT.phoneHref}
             className="inline-flex items-center gap-2 text-foreground-950 font-semibold text-sm hover:text-primary-500 transition-colors cursor-pointer"

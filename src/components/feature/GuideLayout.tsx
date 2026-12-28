@@ -31,21 +31,13 @@ export default function GuideLayout({
 
   return (
     <div ref={ref}>
-      <PageHero
-        eyebrow={eyebrow}
-        title={title}
-        subtitle={subtitle}
-        image={image}
-      />
+      <PageHero eyebrow={eyebrow} title={title} subtitle={subtitle} image={image} />
 
       <section className="bg-background-50 py-20 md:py-28">
         <div className="px-6 md:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
             <div className="lg:col-span-7">
-              <div
-                data-reveal
-                className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5"
-              >
+              <div data-reveal className="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-foreground-500 font-label mb-5">
                 <span className="w-2 h-2 rounded-full bg-primary-500" />
                 {eyebrow}
               </div>
@@ -77,9 +69,7 @@ export default function GuideLayout({
                 <h3 className="mt-6 font-heading font-bold text-xl text-foreground-950 leading-tight">
                   {s.title}
                 </h3>
-                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">
-                  {s.body}
-                </p>
+                <p className="mt-3 text-sm text-foreground-600 leading-relaxed">{s.body}</p>
               </li>
             ))}
           </ol>

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /idx-wrapper.html
+
+Sitemap: https://scripare.com/sitemap.xml

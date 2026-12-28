@@ -30,7 +30,7 @@ export default function useScrollReveal<T extends HTMLElement>() {
             ease: "expo.out",
             clearProps: "all",
             scrollTrigger: { trigger: el, start: "top 92%", once: true },
-          },
+          }
         );
       });
       ScrollTrigger.refresh();

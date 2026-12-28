@@ -31,8 +31,7 @@ export default function CustomScrollbar() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches)
-      return;
+    if (!window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches) return;
     setEnabled(true);
   }, []);
 
@@ -41,10 +40,7 @@ export default function CustomScrollbar() {
     if (!thumb) return;
 
     const viewport = window.innerHeight;
-    const total = Math.max(
-      document.documentElement.scrollHeight,
-      document.body.scrollHeight,
-    );
+    const total = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     const maxScroll = total - viewport;
 
     if (maxScroll < 8) {
@@ -109,18 +105,12 @@ export default function CustomScrollbar() {
   const handleThumbDown = (event: React.PointerEvent<HTMLDivElement>) => {
     event.preventDefault();
     event.stopPropagation();
-    const total = Math.max(
-      document.documentElement.scrollHeight,
-      document.body.scrollHeight,
-    );
+    const total = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     dragRef.current = {
       startY: event.clientY,
       startScroll: window.scrollY,
       maxScroll: Math.max(1, total - window.innerHeight),
-      range: Math.max(
-        1,
-        window.innerHeight - THUMB_INSET * 2 - sizeRef.current.height,
-      ),
+      range: Math.max(1, window.innerHeight - THUMB_INSET * 2 - sizeRef.current.height),
     };
     setDragging(true);
   };
@@ -154,18 +144,12 @@ export default function CustomScrollbar() {
   const handleTrackDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.target === thumbRef.current) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const total = Math.max(
-      document.documentElement.scrollHeight,
-      document.body.scrollHeight,
-    );
+    const total = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     const maxScroll = Math.max(1, total - window.innerHeight);
     const rail = rect.height - THUMB_INSET * 2;
     const height = sizeRef.current.height;
     const clickY = event.clientY - rect.top - THUMB_INSET - height / 2;
-    const progress = Math.min(
-      1,
-      Math.max(0, clickY / Math.max(1, rail - height)),
-    );
+    const progress = Math.min(1, Math.max(0, clickY / Math.max(1, rail - height)));
     scrollTo(progress * maxScroll);
   };
 
@@ -186,9 +170,7 @@ export default function CustomScrollbar() {
         ref={thumbRef}
         onPointerDown={handleThumbDown}
         className={`absolute left-0 top-0 w-full rounded-full transition-colors duration-200 ${
-          dragging
-            ? "bg-primary-500"
-            : "bg-foreground-900/70 hover:bg-primary-500"
+          dragging ? "bg-primary-500" : "bg-foreground-900/70 hover:bg-primary-500"
         }`}
         style={{ touchAction: "none" }}
       />
